@@ -14,7 +14,7 @@ require 'date'
 require 'time'
 
 module IncidentIo
-  # One action a branch takes. Set type, and the object of the same name with the action's parameters. An investigate action has no parameters.
+  # One action a branch takes. Set type, and the object of the same name with the action's parameters.
   class AlertRuleActionV3 < ApiModelBase
     attr_accessor :create_incident
 
@@ -27,7 +27,7 @@ module IncidentIo
 
     attr_accessor :post_slack
 
-    # Which action to take  Known values: `escalate`, `post_slack`, `post_microsoft_teams`, `create_incident`, `investigate`
+    # Which action to take  Known values: `escalate`, `post_slack`, `post_microsoft_teams`, `create_incident`
     attr_accessor :type
 
     # Attribute mapping from ruby-style variable name to JSON key.

@@ -15,12 +15,40 @@ require 'time'
 
 module IncidentIo
   class AuditLogReliabilityReviewRepositoryUpdatedMetadataV2 < ApiModelBase
+    # Which pushes to the repository's pull requests are reviewed after the change (organisation_default, every_push, once_per_pull_request)
+    attr_accessor :after_automatic_reviews
+
+    # Whether the repository's draft pull requests are reviewed after the change (organisation_default, review, skip)
+    attr_accessor :after_draft_reviews
+
+    # Whether a review of the repository's pull request that finds no issues posts a comment after the change (organisation_default, post, skip)
+    attr_accessor :after_no_issue_reviews
+
+    # Which pushes to the repository's pull requests were reviewed before the change (organisation_default, every_push, once_per_pull_request)
+    attr_accessor :before_automatic_reviews
+
+    # Whether the repository's draft pull requests were reviewed before the change (organisation_default, review, skip)
+    attr_accessor :before_draft_reviews
+
+    # Whether a review of the repository's pull request that found no issues posted a comment before the change (organisation_default, post, skip)
+    attr_accessor :before_no_issue_reviews
+
+    # Which of the repository's review settings the update changed, comma separated (automatic_reviews, draft_reviews, no_issue_reviews). Absent when reviews were turned on or off
+    attr_accessor :changed
+
     # Whether pull requests to the repository are reviewed after the change (enabled, disabled)
     attr_accessor :reviews
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'after_automatic_reviews' => :'after_automatic_reviews',
+        :'after_draft_reviews' => :'after_draft_reviews',
+        :'after_no_issue_reviews' => :'after_no_issue_reviews',
+        :'before_automatic_reviews' => :'before_automatic_reviews',
+        :'before_draft_reviews' => :'before_draft_reviews',
+        :'before_no_issue_reviews' => :'before_no_issue_reviews',
+        :'changed' => :'changed',
         :'reviews' => :'reviews'
       }
     end
@@ -38,6 +66,13 @@ module IncidentIo
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'after_automatic_reviews' => :'String',
+        :'after_draft_reviews' => :'String',
+        :'after_no_issue_reviews' => :'String',
+        :'before_automatic_reviews' => :'String',
+        :'before_draft_reviews' => :'String',
+        :'before_no_issue_reviews' => :'String',
+        :'changed' => :'String',
         :'reviews' => :'String'
       }
     end
@@ -63,6 +98,34 @@ module IncidentIo
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'after_automatic_reviews')
+        self.after_automatic_reviews = attributes[:'after_automatic_reviews']
+      end
+
+      if attributes.key?(:'after_draft_reviews')
+        self.after_draft_reviews = attributes[:'after_draft_reviews']
+      end
+
+      if attributes.key?(:'after_no_issue_reviews')
+        self.after_no_issue_reviews = attributes[:'after_no_issue_reviews']
+      end
+
+      if attributes.key?(:'before_automatic_reviews')
+        self.before_automatic_reviews = attributes[:'before_automatic_reviews']
+      end
+
+      if attributes.key?(:'before_draft_reviews')
+        self.before_draft_reviews = attributes[:'before_draft_reviews']
+      end
+
+      if attributes.key?(:'before_no_issue_reviews')
+        self.before_no_issue_reviews = attributes[:'before_no_issue_reviews']
+      end
+
+      if attributes.key?(:'changed')
+        self.changed = attributes[:'changed']
+      end
 
       if attributes.key?(:'reviews')
         self.reviews = attributes[:'reviews']
@@ -106,6 +169,13 @@ module IncidentIo
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          after_automatic_reviews == o.after_automatic_reviews &&
+          after_draft_reviews == o.after_draft_reviews &&
+          after_no_issue_reviews == o.after_no_issue_reviews &&
+          before_automatic_reviews == o.before_automatic_reviews &&
+          before_draft_reviews == o.before_draft_reviews &&
+          before_no_issue_reviews == o.before_no_issue_reviews &&
+          changed == o.changed &&
           reviews == o.reviews
     end
 
@@ -118,7 +188,7 @@ module IncidentIo
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [reviews].hash
+      [after_automatic_reviews, after_draft_reviews, after_no_issue_reviews, before_automatic_reviews, before_draft_reviews, before_no_issue_reviews, changed, reviews].hash
     end
 
     # Builds the object from hash

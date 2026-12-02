@@ -162,7 +162,7 @@ module IncidentIo
     end
 
     # DestroyEntry Catalog V2
-    # Archives a catalog entry.
+    # Archives a catalog entry. If alert rules depend on the entry, the request fails with a 422 that lists those rules.
     # @param id [String] ID of this catalog entry
     # @param [Hash] opts the optional parameters
     # @return [nil]
@@ -173,7 +173,7 @@ module IncidentIo
     end
 
     # DestroyEntry Catalog V2
-    # Archives a catalog entry.
+    # Archives a catalog entry. If alert rules depend on the entry, the request fails with a 422 that lists those rules.
     # @param id [String] ID of this catalog entry
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers

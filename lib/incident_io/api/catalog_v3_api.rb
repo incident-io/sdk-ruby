@@ -20,7 +20,7 @@ module IncidentIo
       @api_client = api_client
     end
     # BulkArchiveEntries Catalog V3
-    # Archive up to 250 entries of one catalog type in a single request. This has the same effect as deleting each entry individually. This operation is atomic: if the request fails, no entries are archived.  Entries that don't exist, are already archived, or belong to a different catalog type are skipped and don't fail the request. If any of the entries set attributes that you don't have permission to clear, the request fails with a 403 that lists those entries, and no entries are archived.
+    # Archive up to 250 entries of one catalog type in a single request. This has the same effect as deleting each entry individually. This operation is atomic: if the request fails, no entries are archived.  Entries that don't exist, are already archived, or belong to a different catalog type are skipped and don't fail the request. If any of the entries set attributes that you don't have permission to clear, the request fails with a 403 that lists those entries, and no entries are archived. If alert rules depend on any of the entries, the request fails with a 422 that lists those rules, and no entries are archived.
     # @param catalog_bulk_archive_entries_payload_v3 [CatalogBulkArchiveEntriesPayloadV3] 
     # @param [Hash] opts the optional parameters
     # @return [nil]
@@ -30,7 +30,7 @@ module IncidentIo
     end
 
     # BulkArchiveEntries Catalog V3
-    # Archive up to 250 entries of one catalog type in a single request. This has the same effect as deleting each entry individually. This operation is atomic: if the request fails, no entries are archived.  Entries that don&#39;t exist, are already archived, or belong to a different catalog type are skipped and don&#39;t fail the request. If any of the entries set attributes that you don&#39;t have permission to clear, the request fails with a 403 that lists those entries, and no entries are archived.
+    # Archive up to 250 entries of one catalog type in a single request. This has the same effect as deleting each entry individually. This operation is atomic: if the request fails, no entries are archived.  Entries that don&#39;t exist, are already archived, or belong to a different catalog type are skipped and don&#39;t fail the request. If any of the entries set attributes that you don&#39;t have permission to clear, the request fails with a 403 that lists those entries, and no entries are archived. If alert rules depend on any of the entries, the request fails with a 422 that lists those rules, and no entries are archived.
     # @param catalog_bulk_archive_entries_payload_v3 [CatalogBulkArchiveEntriesPayloadV3] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
@@ -292,7 +292,7 @@ module IncidentIo
     end
 
     # DestroyEntry Catalog V3
-    # Archives a catalog entry.
+    # Archives a catalog entry. If alert rules depend on the entry, the request fails with a 422 that lists those rules.
     # @param id [String] ID of this catalog entry
     # @param [Hash] opts the optional parameters
     # @return [nil]
@@ -302,7 +302,7 @@ module IncidentIo
     end
 
     # DestroyEntry Catalog V3
-    # Archives a catalog entry.
+    # Archives a catalog entry. If alert rules depend on the entry, the request fails with a 422 that lists those rules.
     # @param id [String] ID of this catalog entry
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers

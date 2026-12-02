@@ -14,9 +14,9 @@ require 'date'
 require 'time'
 
 module IncidentIo
-  # The priority associated with this escalation.
+  # The escalation urgency this escalation pages with. This used to be the alert priority.
   class EscalationPriorityV2 < ApiModelBase
-    # The human readable label for this priority
+    # The name of the escalation urgency this escalation pages with
     attr_accessor :name
 
     # Attribute mapping from ruby-style variable name to JSON key.

@@ -28,7 +28,7 @@ module IncidentIo
     # HTTP status of the response
     attr_accessor :status
 
-    # Machine-readable identifier for the general category of error  Known values: `invalid_request_error`, `authentication_error`, `resource_forbidden`, `not_found`, `not_acceptable`, `method_not_allowed`, `request_timeout`, `conflict`, `precondition_failed`, `payload_too_large`, `validation_error`, `too_many_requests`, `api_error`, `rate_limit_reached`, `client_timeout`
+    # Machine-readable identifier for the general category of error  Known values: `invalid_request_error`, `authentication_error`, `resource_forbidden`, `payment_required`, `not_found`, `not_acceptable`, `method_not_allowed`, `request_timeout`, `conflict`, `precondition_failed`, `payload_too_large`, `validation_error`, `too_many_requests`, `api_error`, `rate_limit_reached`, `client_timeout`
     attr_accessor :type
 
     # Attribute mapping from ruby-style variable name to JSON key.

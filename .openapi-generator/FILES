@@ -384,6 +384,9 @@ lib/incident_io/models/audit_logs_alert_chat_message_template_deleted_v1.rb
 lib/incident_io/models/audit_logs_alert_chat_message_template_deleted_v2.rb
 lib/incident_io/models/audit_logs_alert_chat_message_template_updated_v1.rb
 lib/incident_io/models/audit_logs_alert_chat_message_template_updated_v2.rb
+lib/incident_io/models/audit_logs_alert_grouping_preference_created_v1.rb
+lib/incident_io/models/audit_logs_alert_grouping_preference_deleted_v1.rb
+lib/incident_io/models/audit_logs_alert_grouping_preference_updated_v1.rb
 lib/incident_io/models/audit_logs_alert_priority_created_v1.rb
 lib/incident_io/models/audit_logs_alert_priority_created_v2.rb
 lib/incident_io/models/audit_logs_alert_priority_deleted_v1.rb
@@ -398,6 +401,9 @@ lib/incident_io/models/audit_logs_alert_route_deleted_v1.rb
 lib/incident_io/models/audit_logs_alert_route_deleted_v2.rb
 lib/incident_io/models/audit_logs_alert_route_updated_v1.rb
 lib/incident_io/models/audit_logs_alert_route_updated_v2.rb
+lib/incident_io/models/audit_logs_alert_rule_created_v1.rb
+lib/incident_io/models/audit_logs_alert_rule_deleted_v1.rb
+lib/incident_io/models/audit_logs_alert_rule_updated_v1.rb
 lib/incident_io/models/audit_logs_alert_schema_updated_v1.rb
 lib/incident_io/models/audit_logs_alert_schema_updated_v2.rb
 lib/incident_io/models/audit_logs_alert_scrubbed_v1.rb

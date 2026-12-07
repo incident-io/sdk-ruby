@@ -20,21 +20,24 @@ module IncidentIo
       @api_client = api_client
     end
     # Create Escalation Paths V2
-    # Create an escalation path.  An escalation path is a series of steps that describe how a page should be escalated, represented as graph, supporting conditional branches based on alert priority and working intervals.  We recommend you create escalation paths in the incident.io dashboard where our path builder makes it easy to use conditions and visualise the path. 
+    # Deprecated: use <code>POST /v3/escalation_paths</code> instead.  Create an escalation path.  An escalation path is a series of steps that describe how a page should be escalated, represented as graph, supporting conditional branches based on alert priority and working intervals.  We recommend you create escalation paths in the incident.io dashboard where our path builder makes it easy to use conditions and visualise the path. 
     # @param escalation_paths_create_payload_v2 [EscalationPathsCreatePayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [EscalationPathsCreateResultV2]
+    # @deprecated POST /v2/escalation_paths is deprecated and will be removed.
     def escalation_paths_v2_create(escalation_paths_create_payload_v2, opts = {})
       data, _status_code, _headers = escalation_paths_v2_create_with_http_info(escalation_paths_create_payload_v2, opts)
       data
     end
 
     # Create Escalation Paths V2
-    # Create an escalation path.  An escalation path is a series of steps that describe how a page should be escalated, represented as graph, supporting conditional branches based on alert priority and working intervals.  We recommend you create escalation paths in the incident.io dashboard where our path builder makes it easy to use conditions and visualise the path. 
+    # Deprecated: use &lt;code&gt;POST /v3/escalation_paths&lt;/code&gt; instead.  Create an escalation path.  An escalation path is a series of steps that describe how a page should be escalated, represented as graph, supporting conditional branches based on alert priority and working intervals.  We recommend you create escalation paths in the incident.io dashboard where our path builder makes it easy to use conditions and visualise the path. 
     # @param escalation_paths_create_payload_v2 [EscalationPathsCreatePayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(EscalationPathsCreateResultV2, Integer, Hash)>] EscalationPathsCreateResultV2 data, response status code and response headers
+    # @deprecated POST /v2/escalation_paths is deprecated and will be removed.
     def escalation_paths_v2_create_with_http_info(escalation_paths_create_payload_v2, opts = {})
+      IncidentIo::Deprecation.warn("POST /v2/escalation_paths")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: EscalationPathsV2Api.escalation_paths_v2_create ...'
       end
@@ -88,21 +91,24 @@ module IncidentIo
     end
 
     # Destroy Escalation Paths V2
-    # Archives an escalation path.  We recommend you create escalation paths in the incident.io dashboard where our path builder makes it easy to use conditions and visualise the path. 
+    # Deprecated: use <code>DELETE /v3/escalation_paths/{id}</code> instead.  Archives an escalation path.  We recommend you create escalation paths in the incident.io dashboard where our path builder makes it easy to use conditions and visualise the path. 
     # @param id [String] Unique identifier for this escalation path.
     # @param [Hash] opts the optional parameters
     # @return [nil]
+    # @deprecated DELETE /v2/escalation_paths/{id} is deprecated and will be removed.
     def escalation_paths_v2_destroy(id, opts = {})
       escalation_paths_v2_destroy_with_http_info(id, opts)
       nil
     end
 
     # Destroy Escalation Paths V2
-    # Archives an escalation path.  We recommend you create escalation paths in the incident.io dashboard where our path builder makes it easy to use conditions and visualise the path. 
+    # Deprecated: use &lt;code&gt;DELETE /v3/escalation_paths/{id}&lt;/code&gt; instead.  Archives an escalation path.  We recommend you create escalation paths in the incident.io dashboard where our path builder makes it easy to use conditions and visualise the path. 
     # @param id [String] Unique identifier for this escalation path.
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @deprecated DELETE /v2/escalation_paths/{id} is deprecated and will be removed.
     def escalation_paths_v2_destroy_with_http_info(id, opts = {})
+      IncidentIo::Deprecation.warn("DELETE /v2/escalation_paths/{id}")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: EscalationPathsV2Api.escalation_paths_v2_destroy ...'
       end
@@ -151,23 +157,26 @@ module IncidentIo
     end
 
     # List Escalation Paths V2
-    # List all escalation paths in your account.  An escalation path is a series of steps that describe how a page should be escalated, represented as a graph, supporting conditional branches based on alert priority and working intervals. 
+    # Deprecated: use <code>GET /v3/escalation_paths</code> instead. Returns a 409 if any path branches on escalation urgency.  List all escalation paths in your account.  An escalation path is a series of steps that describe how a page should be escalated, represented as a graph, supporting conditional branches based on alert priority and working intervals. 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page_size Integer number of records to return (default to 25)
     # @option opts [String] :after An record&#39;s ID. This endpoint will return a list of records after this ID in relation to the API response order.
     # @return [EscalationPathsListResultV2]
+    # @deprecated GET /v2/escalation_paths is deprecated and will be removed.
     def escalation_paths_v2_list(opts = {})
       data, _status_code, _headers = escalation_paths_v2_list_with_http_info(opts)
       data
     end
 
     # List Escalation Paths V2
-    # List all escalation paths in your account.  An escalation path is a series of steps that describe how a page should be escalated, represented as a graph, supporting conditional branches based on alert priority and working intervals. 
+    # Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Returns a 409 if any path branches on escalation urgency.  List all escalation paths in your account.  An escalation path is a series of steps that describe how a page should be escalated, represented as a graph, supporting conditional branches based on alert priority and working intervals. 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page_size Integer number of records to return (default to 25)
     # @option opts [String] :after An record&#39;s ID. This endpoint will return a list of records after this ID in relation to the API response order.
     # @return [Array<(EscalationPathsListResultV2, Integer, Hash)>] EscalationPathsListResultV2 data, response status code and response headers
+    # @deprecated GET /v2/escalation_paths is deprecated and will be removed.
     def escalation_paths_v2_list_with_http_info(opts = {})
+      IncidentIo::Deprecation.warn("GET /v2/escalation_paths")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: EscalationPathsV2Api.escalation_paths_v2_list ...'
       end
@@ -222,21 +231,24 @@ module IncidentIo
     end
 
     # Show Escalation Paths V2
-    # Show an escalation path.  We recommend you create escalation paths in the incident.io dashboard where our path builder makes it easy to use conditions and visualise the path. 
+    # Deprecated: use <code>GET /v3/escalation_paths/{id}</code> instead. Returns a 409 for a path that branches on escalation urgency.  Show an escalation path.  We recommend you create escalation paths in the incident.io dashboard where our path builder makes it easy to use conditions and visualise the path. 
     # @param id [String] Unique identifier for this escalation path.
     # @param [Hash] opts the optional parameters
     # @return [EscalationPathsShowResultV2]
+    # @deprecated GET /v2/escalation_paths/{id} is deprecated and will be removed.
     def escalation_paths_v2_show(id, opts = {})
       data, _status_code, _headers = escalation_paths_v2_show_with_http_info(id, opts)
       data
     end
 
     # Show Escalation Paths V2
-    # Show an escalation path.  We recommend you create escalation paths in the incident.io dashboard where our path builder makes it easy to use conditions and visualise the path. 
+    # Deprecated: use &lt;code&gt;GET /v3/escalation_paths/{id}&lt;/code&gt; instead. Returns a 409 for a path that branches on escalation urgency.  Show an escalation path.  We recommend you create escalation paths in the incident.io dashboard where our path builder makes it easy to use conditions and visualise the path. 
     # @param id [String] Unique identifier for this escalation path.
     # @param [Hash] opts the optional parameters
     # @return [Array<(EscalationPathsShowResultV2, Integer, Hash)>] EscalationPathsShowResultV2 data, response status code and response headers
+    # @deprecated GET /v2/escalation_paths/{id} is deprecated and will be removed.
     def escalation_paths_v2_show_with_http_info(id, opts = {})
+      IncidentIo::Deprecation.warn("GET /v2/escalation_paths/{id}")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: EscalationPathsV2Api.escalation_paths_v2_show ...'
       end
@@ -285,23 +297,26 @@ module IncidentIo
     end
 
     # Update Escalation Paths V2
-    # Updates an escalation path.  We recommend you create escalation paths in the incident.io dashboard where our path builder makes it easy to use conditions and visualise the path. 
+    # Deprecated: use <code>PUT /v3/escalation_paths/{id}</code> instead.  Updates an escalation path.  We recommend you create escalation paths in the incident.io dashboard where our path builder makes it easy to use conditions and visualise the path. 
     # @param id [String] Unique identifier for this escalation path.
     # @param escalation_paths_update_payload_v2 [EscalationPathsUpdatePayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [EscalationPathsUpdateResultV2]
+    # @deprecated PUT /v2/escalation_paths/{id} is deprecated and will be removed.
     def escalation_paths_v2_update(id, escalation_paths_update_payload_v2, opts = {})
       data, _status_code, _headers = escalation_paths_v2_update_with_http_info(id, escalation_paths_update_payload_v2, opts)
       data
     end
 
     # Update Escalation Paths V2
-    # Updates an escalation path.  We recommend you create escalation paths in the incident.io dashboard where our path builder makes it easy to use conditions and visualise the path. 
+    # Deprecated: use &lt;code&gt;PUT /v3/escalation_paths/{id}&lt;/code&gt; instead.  Updates an escalation path.  We recommend you create escalation paths in the incident.io dashboard where our path builder makes it easy to use conditions and visualise the path. 
     # @param id [String] Unique identifier for this escalation path.
     # @param escalation_paths_update_payload_v2 [EscalationPathsUpdatePayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(EscalationPathsUpdateResultV2, Integer, Hash)>] EscalationPathsUpdateResultV2 data, response status code and response headers
+    # @deprecated PUT /v2/escalation_paths/{id} is deprecated and will be removed.
     def escalation_paths_v2_update_with_http_info(id, escalation_paths_update_payload_v2, opts = {})
+      IncidentIo::Deprecation.warn("PUT /v2/escalation_paths/{id}")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: EscalationPathsV2Api.escalation_paths_v2_update ...'
       end

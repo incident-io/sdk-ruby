@@ -14,7 +14,7 @@ require 'date'
 require 'time'
 
 module IncidentIo
-  # The escalation urgency this escalation pages with. This used to be the alert priority.
+  # Deprecated: use urgency in Escalations V3 or the _v2 escalation webhooks. The escalation urgency this escalation pages with. This used to be the alert priority.
   class EscalationPriorityV2 < ApiModelBase
     # The name of the escalation urgency this escalation pages with
     attr_accessor :name

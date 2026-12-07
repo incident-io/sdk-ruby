@@ -20,23 +20,26 @@ module IncidentIo
       @api_client = api_client
     end
     # CreateAllowedCaller Call Routes V2
-    # Allow a number to call this route.
+    # Deprecated: use <code>POST /v3/call_routes/{call_route_id}/allowed_callers</code> instead.  Allow a number to call this route.
     # @param call_route_id [String] The call route to allow this number to call
     # @param call_routes_create_allowed_caller_payload_v2 [CallRoutesCreateAllowedCallerPayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [CallRoutesCreateAllowedCallerResultV2]
+    # @deprecated POST /v2/call_routes/{call_route_id}/allowed_callers is deprecated and will be removed.
     def call_routes_v2_create_allowed_caller(call_route_id, call_routes_create_allowed_caller_payload_v2, opts = {})
       data, _status_code, _headers = call_routes_v2_create_allowed_caller_with_http_info(call_route_id, call_routes_create_allowed_caller_payload_v2, opts)
       data
     end
 
     # CreateAllowedCaller Call Routes V2
-    # Allow a number to call this route.
+    # Deprecated: use &lt;code&gt;POST /v3/call_routes/{call_route_id}/allowed_callers&lt;/code&gt; instead.  Allow a number to call this route.
     # @param call_route_id [String] The call route to allow this number to call
     # @param call_routes_create_allowed_caller_payload_v2 [CallRoutesCreateAllowedCallerPayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CallRoutesCreateAllowedCallerResultV2, Integer, Hash)>] CallRoutesCreateAllowedCallerResultV2 data, response status code and response headers
+    # @deprecated POST /v2/call_routes/{call_route_id}/allowed_callers is deprecated and will be removed.
     def call_routes_v2_create_allowed_caller_with_http_info(call_route_id, call_routes_create_allowed_caller_payload_v2, opts = {})
+      IncidentIo::Deprecation.warn("POST /v2/call_routes/{call_route_id}/allowed_callers")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CallRoutesV2Api.call_routes_v2_create_allowed_caller ...'
       end
@@ -94,23 +97,26 @@ module IncidentIo
     end
 
     # CreateOption Call Routes V2
-    # Add an option to a call route's phone-tree menu.  Callers hear the menu instead of being routed down the route's own path, so adding the first option clears that path. Every plan allows a single option. A menu of two or more options is not on every plan, so get in touch if you need one enabled.
+    # Deprecated: use <code>POST /v3/call_routes/{call_route_id}/options</code> instead.  Add an option to a call route's phone-tree menu.  Callers hear the menu instead of being routed down the route's own path, so adding the first option clears that path. Every plan allows a single option. A menu of two or more options is not on every plan, so get in touch if you need one enabled.
     # @param call_route_id [String] The call route to add this option to
     # @param call_routes_create_option_payload_v2 [CallRoutesCreateOptionPayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [CallRoutesCreateOptionResultV2]
+    # @deprecated POST /v2/call_routes/{call_route_id}/options is deprecated and will be removed.
     def call_routes_v2_create_option(call_route_id, call_routes_create_option_payload_v2, opts = {})
       data, _status_code, _headers = call_routes_v2_create_option_with_http_info(call_route_id, call_routes_create_option_payload_v2, opts)
       data
     end
 
     # CreateOption Call Routes V2
-    # Add an option to a call route&#39;s phone-tree menu.  Callers hear the menu instead of being routed down the route&#39;s own path, so adding the first option clears that path. Every plan allows a single option. A menu of two or more options is not on every plan, so get in touch if you need one enabled.
+    # Deprecated: use &lt;code&gt;POST /v3/call_routes/{call_route_id}/options&lt;/code&gt; instead.  Add an option to a call route&#39;s phone-tree menu.  Callers hear the menu instead of being routed down the route&#39;s own path, so adding the first option clears that path. Every plan allows a single option. A menu of two or more options is not on every plan, so get in touch if you need one enabled.
     # @param call_route_id [String] The call route to add this option to
     # @param call_routes_create_option_payload_v2 [CallRoutesCreateOptionPayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CallRoutesCreateOptionResultV2, Integer, Hash)>] CallRoutesCreateOptionResultV2 data, response status code and response headers
+    # @deprecated POST /v2/call_routes/{call_route_id}/options is deprecated and will be removed.
     def call_routes_v2_create_option_with_http_info(call_route_id, call_routes_create_option_payload_v2, opts = {})
+      IncidentIo::Deprecation.warn("POST /v2/call_routes/{call_route_id}/options")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CallRoutesV2Api.call_routes_v2_create_option ...'
       end
@@ -168,23 +174,26 @@ module IncidentIo
     end
 
     # DestroyAllowedCaller Call Routes V2
-    # Stop allowing a number to call this route.  A route that only answers its allowed callers must keep at least one, so turn use_caller_allowlist off before removing the last number.
+    # Deprecated: use <code>DELETE /v3/call_routes/{call_route_id}/allowed_callers/{id}</code> instead.  Stop allowing a number to call this route.  A route that only answers its allowed callers must keep at least one, so turn use_caller_allowlist off before removing the last number.
     # @param call_route_id [String] The call route&#39;s ID
     # @param id [String] The allowed caller&#39;s ID
     # @param [Hash] opts the optional parameters
     # @return [nil]
+    # @deprecated DELETE /v2/call_routes/{call_route_id}/allowed_callers/{id} is deprecated and will be removed.
     def call_routes_v2_destroy_allowed_caller(call_route_id, id, opts = {})
       call_routes_v2_destroy_allowed_caller_with_http_info(call_route_id, id, opts)
       nil
     end
 
     # DestroyAllowedCaller Call Routes V2
-    # Stop allowing a number to call this route.  A route that only answers its allowed callers must keep at least one, so turn use_caller_allowlist off before removing the last number.
+    # Deprecated: use &lt;code&gt;DELETE /v3/call_routes/{call_route_id}/allowed_callers/{id}&lt;/code&gt; instead.  Stop allowing a number to call this route.  A route that only answers its allowed callers must keep at least one, so turn use_caller_allowlist off before removing the last number.
     # @param call_route_id [String] The call route&#39;s ID
     # @param id [String] The allowed caller&#39;s ID
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @deprecated DELETE /v2/call_routes/{call_route_id}/allowed_callers/{id} is deprecated and will be removed.
     def call_routes_v2_destroy_allowed_caller_with_http_info(call_route_id, id, opts = {})
+      IncidentIo::Deprecation.warn("DELETE /v2/call_routes/{call_route_id}/allowed_callers/{id}")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CallRoutesV2Api.call_routes_v2_destroy_allowed_caller ...'
       end
@@ -237,23 +246,26 @@ module IncidentIo
     end
 
     # DestroyOption Call Routes V2
-    # Remove an option from a call route's phone-tree menu.  A route has to route calls somewhere, so give it a path before removing its last option.
+    # Deprecated: use <code>DELETE /v3/call_routes/{call_route_id}/options/{id}</code> instead.  Remove an option from a call route's phone-tree menu.  A route has to route calls somewhere, so give it a path before removing its last option.
     # @param call_route_id [String] The call route&#39;s ID
     # @param id [String] The option&#39;s ID
     # @param [Hash] opts the optional parameters
     # @return [nil]
+    # @deprecated DELETE /v2/call_routes/{call_route_id}/options/{id} is deprecated and will be removed.
     def call_routes_v2_destroy_option(call_route_id, id, opts = {})
       call_routes_v2_destroy_option_with_http_info(call_route_id, id, opts)
       nil
     end
 
     # DestroyOption Call Routes V2
-    # Remove an option from a call route&#39;s phone-tree menu.  A route has to route calls somewhere, so give it a path before removing its last option.
+    # Deprecated: use &lt;code&gt;DELETE /v3/call_routes/{call_route_id}/options/{id}&lt;/code&gt; instead.  Remove an option from a call route&#39;s phone-tree menu.  A route has to route calls somewhere, so give it a path before removing its last option.
     # @param call_route_id [String] The call route&#39;s ID
     # @param id [String] The option&#39;s ID
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @deprecated DELETE /v2/call_routes/{call_route_id}/options/{id} is deprecated and will be removed.
     def call_routes_v2_destroy_option_with_http_info(call_route_id, id, opts = {})
+      IncidentIo::Deprecation.warn("DELETE /v2/call_routes/{call_route_id}/options/{id}")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CallRoutesV2Api.call_routes_v2_destroy_option ...'
       end
@@ -306,23 +318,26 @@ module IncidentIo
     end
 
     # List Call Routes V2
-    # List all call routes for this organisation.
+    # Deprecated: use <code>GET /v3/call_routes</code> instead.  List all call routes for this organisation.
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page_size Integer number of records to return (default to 25)
     # @option opts [String] :after A call route&#39;s ID. This endpoint will return a list of call routes after this ID in relation to the API response order.
     # @return [CallRoutesListResultV2]
+    # @deprecated GET /v2/call_routes is deprecated and will be removed.
     def call_routes_v2_list(opts = {})
       data, _status_code, _headers = call_routes_v2_list_with_http_info(opts)
       data
     end
 
     # List Call Routes V2
-    # List all call routes for this organisation.
+    # Deprecated: use &lt;code&gt;GET /v3/call_routes&lt;/code&gt; instead.  List all call routes for this organisation.
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page_size Integer number of records to return (default to 25)
     # @option opts [String] :after A call route&#39;s ID. This endpoint will return a list of call routes after this ID in relation to the API response order.
     # @return [Array<(CallRoutesListResultV2, Integer, Hash)>] CallRoutesListResultV2 data, response status code and response headers
+    # @deprecated GET /v2/call_routes is deprecated and will be removed.
     def call_routes_v2_list_with_http_info(opts = {})
+      IncidentIo::Deprecation.warn("GET /v2/call_routes")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CallRoutesV2Api.call_routes_v2_list ...'
       end
@@ -377,21 +392,24 @@ module IncidentIo
     end
 
     # ListAllowedCallers Call Routes V2
-    # List the numbers allowed to call a route.
+    # Deprecated: use <code>GET /v3/call_routes/{call_route_id}/allowed_callers</code> instead.  List the numbers allowed to call a route.
     # @param call_route_id [String] The call route&#39;s ID
     # @param [Hash] opts the optional parameters
     # @return [CallRoutesListAllowedCallersResultV2]
+    # @deprecated GET /v2/call_routes/{call_route_id}/allowed_callers is deprecated and will be removed.
     def call_routes_v2_list_allowed_callers(call_route_id, opts = {})
       data, _status_code, _headers = call_routes_v2_list_allowed_callers_with_http_info(call_route_id, opts)
       data
     end
 
     # ListAllowedCallers Call Routes V2
-    # List the numbers allowed to call a route.
+    # Deprecated: use &lt;code&gt;GET /v3/call_routes/{call_route_id}/allowed_callers&lt;/code&gt; instead.  List the numbers allowed to call a route.
     # @param call_route_id [String] The call route&#39;s ID
     # @param [Hash] opts the optional parameters
     # @return [Array<(CallRoutesListAllowedCallersResultV2, Integer, Hash)>] CallRoutesListAllowedCallersResultV2 data, response status code and response headers
+    # @deprecated GET /v2/call_routes/{call_route_id}/allowed_callers is deprecated and will be removed.
     def call_routes_v2_list_allowed_callers_with_http_info(call_route_id, opts = {})
+      IncidentIo::Deprecation.warn("GET /v2/call_routes/{call_route_id}/allowed_callers")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CallRoutesV2Api.call_routes_v2_list_allowed_callers ...'
       end
@@ -440,21 +458,24 @@ module IncidentIo
     end
 
     # ListOptions Call Routes V2
-    # List a call route's phone-tree options, in the order callers hear them.
+    # Deprecated: use <code>GET /v3/call_routes/{call_route_id}/options</code> instead.  List a call route's phone-tree options, in the order callers hear them.
     # @param call_route_id [String] The call route&#39;s ID
     # @param [Hash] opts the optional parameters
     # @return [CallRoutesListOptionsResultV2]
+    # @deprecated GET /v2/call_routes/{call_route_id}/options is deprecated and will be removed.
     def call_routes_v2_list_options(call_route_id, opts = {})
       data, _status_code, _headers = call_routes_v2_list_options_with_http_info(call_route_id, opts)
       data
     end
 
     # ListOptions Call Routes V2
-    # List a call route&#39;s phone-tree options, in the order callers hear them.
+    # Deprecated: use &lt;code&gt;GET /v3/call_routes/{call_route_id}/options&lt;/code&gt; instead.  List a call route&#39;s phone-tree options, in the order callers hear them.
     # @param call_route_id [String] The call route&#39;s ID
     # @param [Hash] opts the optional parameters
     # @return [Array<(CallRoutesListOptionsResultV2, Integer, Hash)>] CallRoutesListOptionsResultV2 data, response status code and response headers
+    # @deprecated GET /v2/call_routes/{call_route_id}/options is deprecated and will be removed.
     def call_routes_v2_list_options_with_http_info(call_route_id, opts = {})
+      IncidentIo::Deprecation.warn("GET /v2/call_routes/{call_route_id}/options")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CallRoutesV2Api.call_routes_v2_list_options ...'
       end
@@ -503,21 +524,24 @@ module IncidentIo
     end
 
     # Show Call Routes V2
-    # Show a single call route.
+    # Deprecated: use <code>GET /v3/call_routes/{id}</code> instead.  Show a single call route.
     # @param id [String] The call route&#39;s ID
     # @param [Hash] opts the optional parameters
     # @return [CallRoutesShowResultV2]
+    # @deprecated GET /v2/call_routes/{id} is deprecated and will be removed.
     def call_routes_v2_show(id, opts = {})
       data, _status_code, _headers = call_routes_v2_show_with_http_info(id, opts)
       data
     end
 
     # Show Call Routes V2
-    # Show a single call route.
+    # Deprecated: use &lt;code&gt;GET /v3/call_routes/{id}&lt;/code&gt; instead.  Show a single call route.
     # @param id [String] The call route&#39;s ID
     # @param [Hash] opts the optional parameters
     # @return [Array<(CallRoutesShowResultV2, Integer, Hash)>] CallRoutesShowResultV2 data, response status code and response headers
+    # @deprecated GET /v2/call_routes/{id} is deprecated and will be removed.
     def call_routes_v2_show_with_http_info(id, opts = {})
+      IncidentIo::Deprecation.warn("GET /v2/call_routes/{id}")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CallRoutesV2Api.call_routes_v2_show ...'
       end
@@ -566,23 +590,26 @@ module IncidentIo
     end
 
     # ShowAllowedCaller Call Routes V2
-    # Show a single allowed caller.
+    # Deprecated: use <code>GET /v3/call_routes/{call_route_id}/allowed_callers/{id}</code> instead.  Show a single allowed caller.
     # @param call_route_id [String] The call route&#39;s ID
     # @param id [String] The allowed caller&#39;s ID
     # @param [Hash] opts the optional parameters
     # @return [CallRoutesShowAllowedCallerResultV2]
+    # @deprecated GET /v2/call_routes/{call_route_id}/allowed_callers/{id} is deprecated and will be removed.
     def call_routes_v2_show_allowed_caller(call_route_id, id, opts = {})
       data, _status_code, _headers = call_routes_v2_show_allowed_caller_with_http_info(call_route_id, id, opts)
       data
     end
 
     # ShowAllowedCaller Call Routes V2
-    # Show a single allowed caller.
+    # Deprecated: use &lt;code&gt;GET /v3/call_routes/{call_route_id}/allowed_callers/{id}&lt;/code&gt; instead.  Show a single allowed caller.
     # @param call_route_id [String] The call route&#39;s ID
     # @param id [String] The allowed caller&#39;s ID
     # @param [Hash] opts the optional parameters
     # @return [Array<(CallRoutesShowAllowedCallerResultV2, Integer, Hash)>] CallRoutesShowAllowedCallerResultV2 data, response status code and response headers
+    # @deprecated GET /v2/call_routes/{call_route_id}/allowed_callers/{id} is deprecated and will be removed.
     def call_routes_v2_show_allowed_caller_with_http_info(call_route_id, id, opts = {})
+      IncidentIo::Deprecation.warn("GET /v2/call_routes/{call_route_id}/allowed_callers/{id}")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CallRoutesV2Api.call_routes_v2_show_allowed_caller ...'
       end
@@ -635,23 +662,26 @@ module IncidentIo
     end
 
     # ShowOption Call Routes V2
-    # Show a single phone-tree option.
+    # Deprecated: use <code>GET /v3/call_routes/{call_route_id}/options/{id}</code> instead.  Show a single phone-tree option.
     # @param call_route_id [String] The call route&#39;s ID
     # @param id [String] The option&#39;s ID
     # @param [Hash] opts the optional parameters
     # @return [CallRoutesShowOptionResultV2]
+    # @deprecated GET /v2/call_routes/{call_route_id}/options/{id} is deprecated and will be removed.
     def call_routes_v2_show_option(call_route_id, id, opts = {})
       data, _status_code, _headers = call_routes_v2_show_option_with_http_info(call_route_id, id, opts)
       data
     end
 
     # ShowOption Call Routes V2
-    # Show a single phone-tree option.
+    # Deprecated: use &lt;code&gt;GET /v3/call_routes/{call_route_id}/options/{id}&lt;/code&gt; instead.  Show a single phone-tree option.
     # @param call_route_id [String] The call route&#39;s ID
     # @param id [String] The option&#39;s ID
     # @param [Hash] opts the optional parameters
     # @return [Array<(CallRoutesShowOptionResultV2, Integer, Hash)>] CallRoutesShowOptionResultV2 data, response status code and response headers
+    # @deprecated GET /v2/call_routes/{call_route_id}/options/{id} is deprecated and will be removed.
     def call_routes_v2_show_option_with_http_info(call_route_id, id, opts = {})
+      IncidentIo::Deprecation.warn("GET /v2/call_routes/{call_route_id}/options/{id}")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CallRoutesV2Api.call_routes_v2_show_option ...'
       end
@@ -704,23 +734,26 @@ module IncidentIo
     end
 
     # Update Call Routes V2
-    # Replace a call route's configuration.  Sending a path retires any phone-tree menu on the route. Send an empty path to keep the menu.
+    # Deprecated: use <code>PUT /v3/call_routes/{id}</code> instead.  Replace a call route's configuration.  Sending a path retires any phone-tree menu on the route. Send an empty path to keep the menu.
     # @param id [String] The call route&#39;s ID
     # @param call_routes_update_payload_v2 [CallRoutesUpdatePayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [CallRoutesUpdateResultV2]
+    # @deprecated PUT /v2/call_routes/{id} is deprecated and will be removed.
     def call_routes_v2_update(id, call_routes_update_payload_v2, opts = {})
       data, _status_code, _headers = call_routes_v2_update_with_http_info(id, call_routes_update_payload_v2, opts)
       data
     end
 
     # Update Call Routes V2
-    # Replace a call route&#39;s configuration.  Sending a path retires any phone-tree menu on the route. Send an empty path to keep the menu.
+    # Deprecated: use &lt;code&gt;PUT /v3/call_routes/{id}&lt;/code&gt; instead.  Replace a call route&#39;s configuration.  Sending a path retires any phone-tree menu on the route. Send an empty path to keep the menu.
     # @param id [String] The call route&#39;s ID
     # @param call_routes_update_payload_v2 [CallRoutesUpdatePayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CallRoutesUpdateResultV2, Integer, Hash)>] CallRoutesUpdateResultV2 data, response status code and response headers
+    # @deprecated PUT /v2/call_routes/{id} is deprecated and will be removed.
     def call_routes_v2_update_with_http_info(id, call_routes_update_payload_v2, opts = {})
+      IncidentIo::Deprecation.warn("PUT /v2/call_routes/{id}")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CallRoutesV2Api.call_routes_v2_update ...'
       end
@@ -778,25 +811,28 @@ module IncidentIo
     end
 
     # UpdateAllowedCaller Call Routes V2
-    # Replace an allowed caller's number and label.
+    # Deprecated: use <code>PUT /v3/call_routes/{call_route_id}/allowed_callers/{id}</code> instead.  Replace an allowed caller's number and label.
     # @param call_route_id [String] The call route&#39;s ID
     # @param id [String] The allowed caller&#39;s ID
     # @param call_routes_update_allowed_caller_payload_v2 [CallRoutesUpdateAllowedCallerPayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [CallRoutesUpdateAllowedCallerResultV2]
+    # @deprecated PUT /v2/call_routes/{call_route_id}/allowed_callers/{id} is deprecated and will be removed.
     def call_routes_v2_update_allowed_caller(call_route_id, id, call_routes_update_allowed_caller_payload_v2, opts = {})
       data, _status_code, _headers = call_routes_v2_update_allowed_caller_with_http_info(call_route_id, id, call_routes_update_allowed_caller_payload_v2, opts)
       data
     end
 
     # UpdateAllowedCaller Call Routes V2
-    # Replace an allowed caller&#39;s number and label.
+    # Deprecated: use &lt;code&gt;PUT /v3/call_routes/{call_route_id}/allowed_callers/{id}&lt;/code&gt; instead.  Replace an allowed caller&#39;s number and label.
     # @param call_route_id [String] The call route&#39;s ID
     # @param id [String] The allowed caller&#39;s ID
     # @param call_routes_update_allowed_caller_payload_v2 [CallRoutesUpdateAllowedCallerPayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CallRoutesUpdateAllowedCallerResultV2, Integer, Hash)>] CallRoutesUpdateAllowedCallerResultV2 data, response status code and response headers
+    # @deprecated PUT /v2/call_routes/{call_route_id}/allowed_callers/{id} is deprecated and will be removed.
     def call_routes_v2_update_allowed_caller_with_http_info(call_route_id, id, call_routes_update_allowed_caller_payload_v2, opts = {})
+      IncidentIo::Deprecation.warn("PUT /v2/call_routes/{call_route_id}/allowed_callers/{id}")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CallRoutesV2Api.call_routes_v2_update_allowed_caller ...'
       end
@@ -858,25 +894,28 @@ module IncidentIo
     end
 
     # UpdateOption Call Routes V2
-    # Replace a phone-tree option.  Two live options can't share a digit, so moving an option onto a digit the menu already uses is rejected.
+    # Deprecated: use <code>PUT /v3/call_routes/{call_route_id}/options/{id}</code> instead.  Replace a phone-tree option.  Two live options can't share a digit, so moving an option onto a digit the menu already uses is rejected.
     # @param call_route_id [String] The call route&#39;s ID
     # @param id [String] The option&#39;s ID
     # @param call_routes_update_option_payload_v2 [CallRoutesUpdateOptionPayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [CallRoutesUpdateOptionResultV2]
+    # @deprecated PUT /v2/call_routes/{call_route_id}/options/{id} is deprecated and will be removed.
     def call_routes_v2_update_option(call_route_id, id, call_routes_update_option_payload_v2, opts = {})
       data, _status_code, _headers = call_routes_v2_update_option_with_http_info(call_route_id, id, call_routes_update_option_payload_v2, opts)
       data
     end
 
     # UpdateOption Call Routes V2
-    # Replace a phone-tree option.  Two live options can&#39;t share a digit, so moving an option onto a digit the menu already uses is rejected.
+    # Deprecated: use &lt;code&gt;PUT /v3/call_routes/{call_route_id}/options/{id}&lt;/code&gt; instead.  Replace a phone-tree option.  Two live options can&#39;t share a digit, so moving an option onto a digit the menu already uses is rejected.
     # @param call_route_id [String] The call route&#39;s ID
     # @param id [String] The option&#39;s ID
     # @param call_routes_update_option_payload_v2 [CallRoutesUpdateOptionPayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CallRoutesUpdateOptionResultV2, Integer, Hash)>] CallRoutesUpdateOptionResultV2 data, response status code and response headers
+    # @deprecated PUT /v2/call_routes/{call_route_id}/options/{id} is deprecated and will be removed.
     def call_routes_v2_update_option_with_http_info(call_route_id, id, call_routes_update_option_payload_v2, opts = {})
+      IncidentIo::Deprecation.warn("PUT /v2/call_routes/{call_route_id}/options/{id}")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CallRoutesV2Api.call_routes_v2_update_option ...'
       end

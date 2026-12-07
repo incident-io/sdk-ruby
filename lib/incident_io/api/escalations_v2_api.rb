@@ -20,21 +20,24 @@ module IncidentIo
       @api_client = api_client
     end
     # CancelEscalation Escalations V2
-    # Cancel an escalation.  Cancelling an escalation stops any further paging: notifications cease and the escalation will not advance to further levels or repeat. This works on escalations that are still paging (for example to silence a page when an incident is resolved before anyone acknowledges it) as well as snoozed ones. Escalations that have already resolved or expired cannot be cancelled, and cancelling an already-cancelled escalation is a no-op.  To use this API, you will need an API key with the \"Create and manage escalations\" permission.
+    # Deprecated: use <code>POST /v3/escalations/{id}/actions/cancel</code> instead.  Cancel an escalation.  Cancelling an escalation stops any further paging: notifications cease and the escalation will not advance to further levels or repeat. This works on escalations that are still paging (for example to silence a page when an incident is resolved before anyone acknowledges it) as well as snoozed ones. Escalations that have already resolved or expired cannot be cancelled, and cancelling an already-cancelled escalation is a no-op.  To use this API, you will need an API key with the \"Create and manage escalations\" permission.
     # @param id [String] Unique ID of the escalation
     # @param [Hash] opts the optional parameters
     # @return [nil]
+    # @deprecated POST /v2/escalations/{id}/actions/cancel is deprecated and will be removed.
     def escalations_v2_cancel_escalation(id, opts = {})
       escalations_v2_cancel_escalation_with_http_info(id, opts)
       nil
     end
 
     # CancelEscalation Escalations V2
-    # Cancel an escalation.  Cancelling an escalation stops any further paging: notifications cease and the escalation will not advance to further levels or repeat. This works on escalations that are still paging (for example to silence a page when an incident is resolved before anyone acknowledges it) as well as snoozed ones. Escalations that have already resolved or expired cannot be cancelled, and cancelling an already-cancelled escalation is a no-op.  To use this API, you will need an API key with the \&quot;Create and manage escalations\&quot; permission.
+    # Deprecated: use &lt;code&gt;POST /v3/escalations/{id}/actions/cancel&lt;/code&gt; instead.  Cancel an escalation.  Cancelling an escalation stops any further paging: notifications cease and the escalation will not advance to further levels or repeat. This works on escalations that are still paging (for example to silence a page when an incident is resolved before anyone acknowledges it) as well as snoozed ones. Escalations that have already resolved or expired cannot be cancelled, and cancelling an already-cancelled escalation is a no-op.  To use this API, you will need an API key with the \&quot;Create and manage escalations\&quot; permission.
     # @param id [String] Unique ID of the escalation
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @deprecated POST /v2/escalations/{id}/actions/cancel is deprecated and will be removed.
     def escalations_v2_cancel_escalation_with_http_info(id, opts = {})
+      IncidentIo::Deprecation.warn("POST /v2/escalations/{id}/actions/cancel")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: EscalationsV2Api.escalations_v2_cancel_escalation ...'
       end
@@ -83,23 +86,26 @@ module IncidentIo
     end
 
     # CheckEscalationPermissions Escalations V2
-    # Check whether the given users can currently acknowledge, decline, or snooze an escalation.  This is a read-only projection of the escalation's current state, intended for deciding which response actions to surface to each user in a custom integration.  To use this API, you will need an API key that can view escalations and users.
+    # Deprecated: use <code>POST /v3/escalations/{escalation_id}/actions/check_permissions</code> instead.  Check whether the given users can currently acknowledge, decline, or snooze an escalation.  This is a read-only projection of the escalation's current state, intended for deciding which response actions to surface to each user in a custom integration.  To use this API, you will need an API key that can view escalations and users.
     # @param escalation_id [String] The ID of the escalation
     # @param escalations_check_escalation_permissions_payload_v2 [EscalationsCheckEscalationPermissionsPayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [EscalationsCheckEscalationPermissionsResultV2]
+    # @deprecated POST /v2/escalations/{escalation_id}/actions/check_permissions is deprecated and will be removed.
     def escalations_v2_check_escalation_permissions(escalation_id, escalations_check_escalation_permissions_payload_v2, opts = {})
       data, _status_code, _headers = escalations_v2_check_escalation_permissions_with_http_info(escalation_id, escalations_check_escalation_permissions_payload_v2, opts)
       data
     end
 
     # CheckEscalationPermissions Escalations V2
-    # Check whether the given users can currently acknowledge, decline, or snooze an escalation.  This is a read-only projection of the escalation&#39;s current state, intended for deciding which response actions to surface to each user in a custom integration.  To use this API, you will need an API key that can view escalations and users.
+    # Deprecated: use &lt;code&gt;POST /v3/escalations/{escalation_id}/actions/check_permissions&lt;/code&gt; instead.  Check whether the given users can currently acknowledge, decline, or snooze an escalation.  This is a read-only projection of the escalation&#39;s current state, intended for deciding which response actions to surface to each user in a custom integration.  To use this API, you will need an API key that can view escalations and users.
     # @param escalation_id [String] The ID of the escalation
     # @param escalations_check_escalation_permissions_payload_v2 [EscalationsCheckEscalationPermissionsPayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(EscalationsCheckEscalationPermissionsResultV2, Integer, Hash)>] EscalationsCheckEscalationPermissionsResultV2 data, response status code and response headers
+    # @deprecated POST /v2/escalations/{escalation_id}/actions/check_permissions is deprecated and will be removed.
     def escalations_v2_check_escalation_permissions_with_http_info(escalation_id, escalations_check_escalation_permissions_payload_v2, opts = {})
+      IncidentIo::Deprecation.warn("POST /v2/escalations/{escalation_id}/actions/check_permissions")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: EscalationsV2Api.escalations_v2_check_escalation_permissions ...'
       end
@@ -157,21 +163,24 @@ module IncidentIo
     end
 
     # Create Escalations V2
-    # Create an escalation.  An escalation pages people, either according to an escalation path, or directly to specific users. You must provide either an escalation_path_id OR user_ids, but not both.  Each escalation pages at your most urgent escalation urgency, and its priority field returns that urgency's name. To choose a different one, use the V3 endpoint's urgency_id.  When escalating via an escalation path, the escalation will follow the configured path with its levels and timeouts.  When escalating directly to users, they will be notified at the escalation urgency's default interruption level (high or low), using the user's notification rules.  This endpoint is rate-limited to 60 requests per minute, since it is intended for interactive use cases (for example someone clicking a \"escalate to team\" button in your internal developer platform). To escalate based on automated alerts, we recommend sending events to an alert source instead.  If your API key's permissions are scoped to teams, you can only escalate via an escalation path that one of those teams owns. Escalating directly to user_ids needs the permission at the account level, because an escalation aimed at a person has no owning team. 
+    # Deprecated: use <code>POST /v3/escalations</code> instead.  Create an escalation.  An escalation pages people, either according to an escalation path, or directly to specific users. You must provide either an escalation_path_id OR user_ids, but not both.  Each escalation pages at your most urgent escalation urgency, and its priority field returns that urgency's name. To choose a different one, use the V3 endpoint's urgency_id.  When escalating via an escalation path, the escalation will follow the configured path with its levels and timeouts.  When escalating directly to users, they will be notified at the escalation urgency's default interruption level (high or low), using the user's notification rules.  This endpoint is rate-limited to 60 requests per minute, since it is intended for interactive use cases (for example someone clicking a \"escalate to team\" button in your internal developer platform). To escalate based on automated alerts, we recommend sending events to an alert source instead.  If your API key's permissions are scoped to teams, you can only escalate via an escalation path that one of those teams owns. Escalating directly to user_ids needs the permission at the account level, because an escalation aimed at a person has no owning team. 
     # @param escalations_create_payload_v2 [EscalationsCreatePayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [EscalationsCreateResultV2]
+    # @deprecated POST /v2/escalations is deprecated and will be removed.
     def escalations_v2_create(escalations_create_payload_v2, opts = {})
       data, _status_code, _headers = escalations_v2_create_with_http_info(escalations_create_payload_v2, opts)
       data
     end
 
     # Create Escalations V2
-    # Create an escalation.  An escalation pages people, either according to an escalation path, or directly to specific users. You must provide either an escalation_path_id OR user_ids, but not both.  Each escalation pages at your most urgent escalation urgency, and its priority field returns that urgency&#39;s name. To choose a different one, use the V3 endpoint&#39;s urgency_id.  When escalating via an escalation path, the escalation will follow the configured path with its levels and timeouts.  When escalating directly to users, they will be notified at the escalation urgency&#39;s default interruption level (high or low), using the user&#39;s notification rules.  This endpoint is rate-limited to 60 requests per minute, since it is intended for interactive use cases (for example someone clicking a \&quot;escalate to team\&quot; button in your internal developer platform). To escalate based on automated alerts, we recommend sending events to an alert source instead.  If your API key&#39;s permissions are scoped to teams, you can only escalate via an escalation path that one of those teams owns. Escalating directly to user_ids needs the permission at the account level, because an escalation aimed at a person has no owning team. 
+    # Deprecated: use &lt;code&gt;POST /v3/escalations&lt;/code&gt; instead.  Create an escalation.  An escalation pages people, either according to an escalation path, or directly to specific users. You must provide either an escalation_path_id OR user_ids, but not both.  Each escalation pages at your most urgent escalation urgency, and its priority field returns that urgency&#39;s name. To choose a different one, use the V3 endpoint&#39;s urgency_id.  When escalating via an escalation path, the escalation will follow the configured path with its levels and timeouts.  When escalating directly to users, they will be notified at the escalation urgency&#39;s default interruption level (high or low), using the user&#39;s notification rules.  This endpoint is rate-limited to 60 requests per minute, since it is intended for interactive use cases (for example someone clicking a \&quot;escalate to team\&quot; button in your internal developer platform). To escalate based on automated alerts, we recommend sending events to an alert source instead.  If your API key&#39;s permissions are scoped to teams, you can only escalate via an escalation path that one of those teams owns. Escalating directly to user_ids needs the permission at the account level, because an escalation aimed at a person has no owning team. 
     # @param escalations_create_payload_v2 [EscalationsCreatePayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(EscalationsCreateResultV2, Integer, Hash)>] EscalationsCreateResultV2 data, response status code and response headers
+    # @deprecated POST /v2/escalations is deprecated and will be removed.
     def escalations_v2_create_with_http_info(escalations_create_payload_v2, opts = {})
+      IncidentIo::Deprecation.warn("POST /v2/escalations")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: EscalationsV2Api.escalations_v2_create ...'
       end
@@ -225,7 +234,7 @@ module IncidentIo
     end
 
     # List Escalations V2
-    # List all escalations for your account.  This endpoint supports a number of filters, which can help find escalations matching certain criteria.  Note that: - Filters may be used together, and the result will be escalations that match all filters. - All query parameters must be URI encoded.  To use this API, you will need an API key with the \"View data\" or \"Create and manage on-call resources\" permission.  ### By escalation_path  Find all escalations that escalated to escalation path with id=ABC:    curl --get 'https://api.incident.io/v2/escalations' \\    --data 'escalation_path[one_of]=ABC'  ### By status  Find all escalations with a current status of \"triggered\":    curl --get 'https://api.incident.io/v2/escalations' \\    --data 'status[one_of]=triggered'  Possible values are \"pending\", \"triggered\", \"acked\", \"resolved\", \"expired\" and \"cancelled\". Escalations are in \"pending\" when they are in a grace period when the related alert has been grouped in an incident.  ### By alert  Find all escalations that were created by alert with id=ABC:    curl --get 'https://api.incident.io/v2/escalations' \\    --data 'alert[one_of]=ABC'  ### By incident  Find all escalations related to incident with id=ABC:    curl --get 'https://api.incident.io/v2/escalations' \\    --data 'incident[one_of]=ABC'  An escalation is related to an incident if it is linked to that incident directly, if it is attached to one of the incident's alerts, or if it triggered one of those alerts (which is what happens when someone pages by calling in, and that call raises the alert).  To find everything that is not related to an incident, use \"not_in\":    curl --get 'https://api.incident.io/v2/escalations' \\    --data 'incident[not_in]=ABC'  ### By created_at and updated_at Find all escalations that follow specified date parameters for created_at and updated_at fields. Possible values are \"gte\" (greater than or equal to), \"lte\" (less than or equal to), and \"date_range\" (between two dates). For example, to find all escalations updated after 2025-01-01:    curl --get 'https://api.incident.io/v2/escalations' \\    --data 'updated_at[gte]=2025-01-01'  To find all escalations created between 2025-01-01 and 2025-01-31:    curl --get 'https://api.incident.io/v2/escalations' \\             --data 'created_at[date_range]=2025-01-01~2025-01-31' 
+    # Deprecated: use <code>GET /v3/escalations</code> instead.  List all escalations for your account.  This endpoint supports a number of filters, which can help find escalations matching certain criteria.  Note that: - Filters may be used together, and the result will be escalations that match all filters. - All query parameters must be URI encoded.  To use this API, you will need an API key with the \"View data\" or \"Create and manage on-call resources\" permission.  ### By escalation_path  Find all escalations that escalated to escalation path with id=ABC:    curl --get 'https://api.incident.io/v2/escalations' \\    --data 'escalation_path[one_of]=ABC'  ### By status  Find all escalations with a current status of \"triggered\":    curl --get 'https://api.incident.io/v2/escalations' \\    --data 'status[one_of]=triggered'  Possible values are \"pending\", \"triggered\", \"acked\", \"resolved\", \"expired\" and \"cancelled\". Escalations are in \"pending\" when they are in a grace period when the related alert has been grouped in an incident.  ### By alert  Find all escalations that were created by alert with id=ABC:    curl --get 'https://api.incident.io/v2/escalations' \\    --data 'alert[one_of]=ABC'  ### By incident  Find all escalations related to incident with id=ABC:    curl --get 'https://api.incident.io/v2/escalations' \\    --data 'incident[one_of]=ABC'  An escalation is related to an incident if it is linked to that incident directly, if it is attached to one of the incident's alerts, or if it triggered one of those alerts (which is what happens when someone pages by calling in, and that call raises the alert).  To find everything that is not related to an incident, use \"not_in\":    curl --get 'https://api.incident.io/v2/escalations' \\    --data 'incident[not_in]=ABC'  ### By created_at and updated_at Find all escalations that follow specified date parameters for created_at and updated_at fields. Possible values are \"gte\" (greater than or equal to), \"lte\" (less than or equal to), and \"date_range\" (between two dates). For example, to find all escalations updated after 2025-01-01:    curl --get 'https://api.incident.io/v2/escalations' \\    --data 'updated_at[gte]=2025-01-01'  To find all escalations created between 2025-01-01 and 2025-01-31:    curl --get 'https://api.incident.io/v2/escalations' \\             --data 'created_at[date_range]=2025-01-01~2025-01-31' 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page_size Number of escalations to return per page (default to 25)
     # @option opts [String] :after An escalation&#39;s ID. This endpoint will return a list of escalations after this ID in relation to the API response order.
@@ -237,13 +246,14 @@ module IncidentIo
     # @option opts [Hash<String, Array<String>>] :updated_at Filter on the updated_at timestamp of the escalation. Accepted operators are &#39;gte&#39;, &#39;lte&#39; and &#39;date_range&#39;.
     # @option opts [Hash<String, Array<String>>] :idempotency_key Filter on the idempotency key of the escalation. This is the key set when creating escalations via the API, and is distinct from alert deduplication keys. Accepted operators are &#39;is&#39; for exact matches and &#39;starts_with&#39; for prefix matching.
     # @return [EscalationsListResultV2]
+    # @deprecated GET /v2/escalations is deprecated and will be removed.
     def escalations_v2_list(opts = {})
       data, _status_code, _headers = escalations_v2_list_with_http_info(opts)
       data
     end
 
     # List Escalations V2
-    # List all escalations for your account.  This endpoint supports a number of filters, which can help find escalations matching certain criteria.  Note that: - Filters may be used together, and the result will be escalations that match all filters. - All query parameters must be URI encoded.  To use this API, you will need an API key with the \&quot;View data\&quot; or \&quot;Create and manage on-call resources\&quot; permission.  ### By escalation_path  Find all escalations that escalated to escalation path with id&#x3D;ABC:    curl --get &#39;https://api.incident.io/v2/escalations&#39; \\    --data &#39;escalation_path[one_of]&#x3D;ABC&#39;  ### By status  Find all escalations with a current status of \&quot;triggered\&quot;:    curl --get &#39;https://api.incident.io/v2/escalations&#39; \\    --data &#39;status[one_of]&#x3D;triggered&#39;  Possible values are \&quot;pending\&quot;, \&quot;triggered\&quot;, \&quot;acked\&quot;, \&quot;resolved\&quot;, \&quot;expired\&quot; and \&quot;cancelled\&quot;. Escalations are in \&quot;pending\&quot; when they are in a grace period when the related alert has been grouped in an incident.  ### By alert  Find all escalations that were created by alert with id&#x3D;ABC:    curl --get &#39;https://api.incident.io/v2/escalations&#39; \\    --data &#39;alert[one_of]&#x3D;ABC&#39;  ### By incident  Find all escalations related to incident with id&#x3D;ABC:    curl --get &#39;https://api.incident.io/v2/escalations&#39; \\    --data &#39;incident[one_of]&#x3D;ABC&#39;  An escalation is related to an incident if it is linked to that incident directly, if it is attached to one of the incident&#39;s alerts, or if it triggered one of those alerts (which is what happens when someone pages by calling in, and that call raises the alert).  To find everything that is not related to an incident, use \&quot;not_in\&quot;:    curl --get &#39;https://api.incident.io/v2/escalations&#39; \\    --data &#39;incident[not_in]&#x3D;ABC&#39;  ### By created_at and updated_at Find all escalations that follow specified date parameters for created_at and updated_at fields. Possible values are \&quot;gte\&quot; (greater than or equal to), \&quot;lte\&quot; (less than or equal to), and \&quot;date_range\&quot; (between two dates). For example, to find all escalations updated after 2025-01-01:    curl --get &#39;https://api.incident.io/v2/escalations&#39; \\    --data &#39;updated_at[gte]&#x3D;2025-01-01&#39;  To find all escalations created between 2025-01-01 and 2025-01-31:    curl --get &#39;https://api.incident.io/v2/escalations&#39; \\             --data &#39;created_at[date_range]&#x3D;2025-01-01~2025-01-31&#39; 
+    # Deprecated: use &lt;code&gt;GET /v3/escalations&lt;/code&gt; instead.  List all escalations for your account.  This endpoint supports a number of filters, which can help find escalations matching certain criteria.  Note that: - Filters may be used together, and the result will be escalations that match all filters. - All query parameters must be URI encoded.  To use this API, you will need an API key with the \&quot;View data\&quot; or \&quot;Create and manage on-call resources\&quot; permission.  ### By escalation_path  Find all escalations that escalated to escalation path with id&#x3D;ABC:    curl --get &#39;https://api.incident.io/v2/escalations&#39; \\    --data &#39;escalation_path[one_of]&#x3D;ABC&#39;  ### By status  Find all escalations with a current status of \&quot;triggered\&quot;:    curl --get &#39;https://api.incident.io/v2/escalations&#39; \\    --data &#39;status[one_of]&#x3D;triggered&#39;  Possible values are \&quot;pending\&quot;, \&quot;triggered\&quot;, \&quot;acked\&quot;, \&quot;resolved\&quot;, \&quot;expired\&quot; and \&quot;cancelled\&quot;. Escalations are in \&quot;pending\&quot; when they are in a grace period when the related alert has been grouped in an incident.  ### By alert  Find all escalations that were created by alert with id&#x3D;ABC:    curl --get &#39;https://api.incident.io/v2/escalations&#39; \\    --data &#39;alert[one_of]&#x3D;ABC&#39;  ### By incident  Find all escalations related to incident with id&#x3D;ABC:    curl --get &#39;https://api.incident.io/v2/escalations&#39; \\    --data &#39;incident[one_of]&#x3D;ABC&#39;  An escalation is related to an incident if it is linked to that incident directly, if it is attached to one of the incident&#39;s alerts, or if it triggered one of those alerts (which is what happens when someone pages by calling in, and that call raises the alert).  To find everything that is not related to an incident, use \&quot;not_in\&quot;:    curl --get &#39;https://api.incident.io/v2/escalations&#39; \\    --data &#39;incident[not_in]&#x3D;ABC&#39;  ### By created_at and updated_at Find all escalations that follow specified date parameters for created_at and updated_at fields. Possible values are \&quot;gte\&quot; (greater than or equal to), \&quot;lte\&quot; (less than or equal to), and \&quot;date_range\&quot; (between two dates). For example, to find all escalations updated after 2025-01-01:    curl --get &#39;https://api.incident.io/v2/escalations&#39; \\    --data &#39;updated_at[gte]&#x3D;2025-01-01&#39;  To find all escalations created between 2025-01-01 and 2025-01-31:    curl --get &#39;https://api.incident.io/v2/escalations&#39; \\             --data &#39;created_at[date_range]&#x3D;2025-01-01~2025-01-31&#39; 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page_size Number of escalations to return per page (default to 25)
     # @option opts [String] :after An escalation&#39;s ID. This endpoint will return a list of escalations after this ID in relation to the API response order.
@@ -255,7 +265,9 @@ module IncidentIo
     # @option opts [Hash<String, Array<String>>] :updated_at Filter on the updated_at timestamp of the escalation. Accepted operators are &#39;gte&#39;, &#39;lte&#39; and &#39;date_range&#39;.
     # @option opts [Hash<String, Array<String>>] :idempotency_key Filter on the idempotency key of the escalation. This is the key set when creating escalations via the API, and is distinct from alert deduplication keys. Accepted operators are &#39;is&#39; for exact matches and &#39;starts_with&#39; for prefix matching.
     # @return [Array<(EscalationsListResultV2, Integer, Hash)>] EscalationsListResultV2 data, response status code and response headers
+    # @deprecated GET /v2/escalations is deprecated and will be removed.
     def escalations_v2_list_with_http_info(opts = {})
+      IncidentIo::Deprecation.warn("GET /v2/escalations")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: EscalationsV2Api.escalations_v2_list ...'
       end
@@ -317,23 +329,26 @@ module IncidentIo
     end
 
     # ReassignEscalation Escalations V2
-    # Reassign an escalation to a different escalation path or set of users.  Use this when a page reached the wrong people. Reassigning creates a new escalation aimed at the targets you give, linked back to the original, and carries over the original's title, description, escalation urgency, incident and alert so the page stays attached to the same alert and acknowledgements keep grouping under it.  You must provide either an escalation_path_id OR user_ids, but not both. Both name incident.io escalation paths and users, so an escalation cannot be reassigned to an external escalator such as PagerDuty or Opsgenie.  By default the original escalation is resolved, so the first targets stop being paged. Pass resolve_original=false to leave it running alongside the new one. Resolving the original additionally needs the \"escalations.respond\" permission, since it stops a page someone else may be responding to.  An escalation can only be reassigned once: calling this again for the same escalation is rejected. Retrying a request whose response you never saw is safe in the sense that matters — a reassignment that already happened is never repeated, so nobody is paged twice — but the retry is rejected rather than returning the escalation the first call created, so keep the ID from the original response.  To use this API, you will need an API key with the \"Create and manage escalations\" permission. The reassignment is attributed to the key; to attribute it to one of your users instead, set the X-Incident-User header, which needs the \"api_keys.act_on_behalf_of_users\" scope and no team permissions on the key.  If your API key's permissions are scoped to teams, the escalation you're reassigning must be owned by one of those teams, and you can only reassign via an escalation path one of them owns. Reassigning directly to user_ids needs the permission at the account level, because an escalation aimed at a person has no owning team.
+    # Deprecated: use <code>POST /v3/escalations/{escalation_id}/actions/reassign</code> instead.  Reassign an escalation to a different escalation path or set of users.  Use this when a page reached the wrong people. Reassigning creates a new escalation aimed at the targets you give, linked back to the original, and carries over the original's title, description, escalation urgency, incident and alert so the page stays attached to the same alert and acknowledgements keep grouping under it.  You must provide either an escalation_path_id OR user_ids, but not both. Both name incident.io escalation paths and users, so an escalation cannot be reassigned to an external escalator such as PagerDuty or Opsgenie.  By default the original escalation is resolved, so the first targets stop being paged. Pass resolve_original=false to leave it running alongside the new one. Resolving the original additionally needs the \"escalations.respond\" permission, since it stops a page someone else may be responding to.  An escalation can only be reassigned once: calling this again for the same escalation is rejected. Retrying a request whose response you never saw is safe in the sense that matters — a reassignment that already happened is never repeated, so nobody is paged twice — but the retry is rejected rather than returning the escalation the first call created, so keep the ID from the original response.  To use this API, you will need an API key with the \"Create and manage escalations\" permission. The reassignment is attributed to the key; to attribute it to one of your users instead, set the X-Incident-User header, which needs the \"api_keys.act_on_behalf_of_users\" scope and no team permissions on the key.  If your API key's permissions are scoped to teams, the escalation you're reassigning must be owned by one of those teams, and you can only reassign via an escalation path one of them owns. Reassigning directly to user_ids needs the permission at the account level, because an escalation aimed at a person has no owning team.
     # @param escalation_id [String] The ID of the escalation to reassign
     # @param escalations_reassign_escalation_payload_v2 [EscalationsReassignEscalationPayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [EscalationsReassignEscalationResultV2]
+    # @deprecated POST /v2/escalations/{escalation_id}/actions/reassign is deprecated and will be removed.
     def escalations_v2_reassign_escalation(escalation_id, escalations_reassign_escalation_payload_v2, opts = {})
       data, _status_code, _headers = escalations_v2_reassign_escalation_with_http_info(escalation_id, escalations_reassign_escalation_payload_v2, opts)
       data
     end
 
     # ReassignEscalation Escalations V2
-    # Reassign an escalation to a different escalation path or set of users.  Use this when a page reached the wrong people. Reassigning creates a new escalation aimed at the targets you give, linked back to the original, and carries over the original&#39;s title, description, escalation urgency, incident and alert so the page stays attached to the same alert and acknowledgements keep grouping under it.  You must provide either an escalation_path_id OR user_ids, but not both. Both name incident.io escalation paths and users, so an escalation cannot be reassigned to an external escalator such as PagerDuty or Opsgenie.  By default the original escalation is resolved, so the first targets stop being paged. Pass resolve_original&#x3D;false to leave it running alongside the new one. Resolving the original additionally needs the \&quot;escalations.respond\&quot; permission, since it stops a page someone else may be responding to.  An escalation can only be reassigned once: calling this again for the same escalation is rejected. Retrying a request whose response you never saw is safe in the sense that matters — a reassignment that already happened is never repeated, so nobody is paged twice — but the retry is rejected rather than returning the escalation the first call created, so keep the ID from the original response.  To use this API, you will need an API key with the \&quot;Create and manage escalations\&quot; permission. The reassignment is attributed to the key; to attribute it to one of your users instead, set the X-Incident-User header, which needs the \&quot;api_keys.act_on_behalf_of_users\&quot; scope and no team permissions on the key.  If your API key&#39;s permissions are scoped to teams, the escalation you&#39;re reassigning must be owned by one of those teams, and you can only reassign via an escalation path one of them owns. Reassigning directly to user_ids needs the permission at the account level, because an escalation aimed at a person has no owning team.
+    # Deprecated: use &lt;code&gt;POST /v3/escalations/{escalation_id}/actions/reassign&lt;/code&gt; instead.  Reassign an escalation to a different escalation path or set of users.  Use this when a page reached the wrong people. Reassigning creates a new escalation aimed at the targets you give, linked back to the original, and carries over the original&#39;s title, description, escalation urgency, incident and alert so the page stays attached to the same alert and acknowledgements keep grouping under it.  You must provide either an escalation_path_id OR user_ids, but not both. Both name incident.io escalation paths and users, so an escalation cannot be reassigned to an external escalator such as PagerDuty or Opsgenie.  By default the original escalation is resolved, so the first targets stop being paged. Pass resolve_original&#x3D;false to leave it running alongside the new one. Resolving the original additionally needs the \&quot;escalations.respond\&quot; permission, since it stops a page someone else may be responding to.  An escalation can only be reassigned once: calling this again for the same escalation is rejected. Retrying a request whose response you never saw is safe in the sense that matters — a reassignment that already happened is never repeated, so nobody is paged twice — but the retry is rejected rather than returning the escalation the first call created, so keep the ID from the original response.  To use this API, you will need an API key with the \&quot;Create and manage escalations\&quot; permission. The reassignment is attributed to the key; to attribute it to one of your users instead, set the X-Incident-User header, which needs the \&quot;api_keys.act_on_behalf_of_users\&quot; scope and no team permissions on the key.  If your API key&#39;s permissions are scoped to teams, the escalation you&#39;re reassigning must be owned by one of those teams, and you can only reassign via an escalation path one of them owns. Reassigning directly to user_ids needs the permission at the account level, because an escalation aimed at a person has no owning team.
     # @param escalation_id [String] The ID of the escalation to reassign
     # @param escalations_reassign_escalation_payload_v2 [EscalationsReassignEscalationPayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(EscalationsReassignEscalationResultV2, Integer, Hash)>] EscalationsReassignEscalationResultV2 data, response status code and response headers
+    # @deprecated POST /v2/escalations/{escalation_id}/actions/reassign is deprecated and will be removed.
     def escalations_v2_reassign_escalation_with_http_info(escalation_id, escalations_reassign_escalation_payload_v2, opts = {})
+      IncidentIo::Deprecation.warn("POST /v2/escalations/{escalation_id}/actions/reassign")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: EscalationsV2Api.escalations_v2_reassign_escalation ...'
       end
@@ -391,23 +406,26 @@ module IncidentIo
     end
 
     # RespondEscalation Escalations V2
-    # Respond to an escalation.  An API key can acknowledge or snooze an escalation on its own, and the response is attributed to the key.  Declining (\"nack\") means \"I personally can't take this page\", so it isn't available to an API key responding in its own right.  To use this API, you will need an API key with the \"Create and manage escalations\" permission.
+    # Deprecated: use <code>POST /v3/escalations/{escalation_id}/actions/respond</code> instead.  Respond to an escalation.  An API key can acknowledge or snooze an escalation on its own, and the response is attributed to the key.  Declining (\"nack\") means \"I personally can't take this page\", so it isn't available to an API key responding in its own right.  To use this API, you will need an API key with the \"Create and manage escalations\" permission.
     # @param escalation_id [String] The ID of the escalation
     # @param escalations_respond_escalation_payload_v2 [EscalationsRespondEscalationPayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [nil]
+    # @deprecated POST /v2/escalations/{escalation_id}/actions/respond is deprecated and will be removed.
     def escalations_v2_respond_escalation(escalation_id, escalations_respond_escalation_payload_v2, opts = {})
       escalations_v2_respond_escalation_with_http_info(escalation_id, escalations_respond_escalation_payload_v2, opts)
       nil
     end
 
     # RespondEscalation Escalations V2
-    # Respond to an escalation.  An API key can acknowledge or snooze an escalation on its own, and the response is attributed to the key.  Declining (\&quot;nack\&quot;) means \&quot;I personally can&#39;t take this page\&quot;, so it isn&#39;t available to an API key responding in its own right.  To use this API, you will need an API key with the \&quot;Create and manage escalations\&quot; permission.
+    # Deprecated: use &lt;code&gt;POST /v3/escalations/{escalation_id}/actions/respond&lt;/code&gt; instead.  Respond to an escalation.  An API key can acknowledge or snooze an escalation on its own, and the response is attributed to the key.  Declining (\&quot;nack\&quot;) means \&quot;I personally can&#39;t take this page\&quot;, so it isn&#39;t available to an API key responding in its own right.  To use this API, you will need an API key with the \&quot;Create and manage escalations\&quot; permission.
     # @param escalation_id [String] The ID of the escalation
     # @param escalations_respond_escalation_payload_v2 [EscalationsRespondEscalationPayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @deprecated POST /v2/escalations/{escalation_id}/actions/respond is deprecated and will be removed.
     def escalations_v2_respond_escalation_with_http_info(escalation_id, escalations_respond_escalation_payload_v2, opts = {})
+      IncidentIo::Deprecation.warn("POST /v2/escalations/{escalation_id}/actions/respond")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: EscalationsV2Api.escalations_v2_respond_escalation ...'
       end
@@ -465,21 +483,24 @@ module IncidentIo
     end
 
     # Show Escalations V2
-    # Show a specific escalation.
+    # Deprecated: use <code>GET /v3/escalations/{id}</code> instead.  Show a specific escalation.
     # @param id [String] Unique ID of the escalation
     # @param [Hash] opts the optional parameters
     # @return [EscalationsShowResultV2]
+    # @deprecated GET /v2/escalations/{id} is deprecated and will be removed.
     def escalations_v2_show(id, opts = {})
       data, _status_code, _headers = escalations_v2_show_with_http_info(id, opts)
       data
     end
 
     # Show Escalations V2
-    # Show a specific escalation.
+    # Deprecated: use &lt;code&gt;GET /v3/escalations/{id}&lt;/code&gt; instead.  Show a specific escalation.
     # @param id [String] Unique ID of the escalation
     # @param [Hash] opts the optional parameters
     # @return [Array<(EscalationsShowResultV2, Integer, Hash)>] EscalationsShowResultV2 data, response status code and response headers
+    # @deprecated GET /v2/escalations/{id} is deprecated and will be removed.
     def escalations_v2_show_with_http_info(id, opts = {})
+      IncidentIo::Deprecation.warn("GET /v2/escalations/{id}")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: EscalationsV2Api.escalations_v2_show ...'
       end

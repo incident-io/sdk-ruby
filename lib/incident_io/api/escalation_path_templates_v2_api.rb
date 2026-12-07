@@ -20,21 +20,24 @@ module IncidentIo
       @api_client = api_client
     end
     # Create Escalation Path Templates V2
-    # Create a new escalation path template.
+    # Deprecated: use <code>POST /v3/escalation_path_templates</code> instead.  Create a new escalation path template.
     # @param escalation_path_templates_create_payload_v2 [EscalationPathTemplatesCreatePayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [EscalationPathTemplatesCreateResultV2]
+    # @deprecated POST /v2/escalation_path_templates is deprecated and will be removed.
     def escalation_path_templates_v2_create(escalation_path_templates_create_payload_v2, opts = {})
       data, _status_code, _headers = escalation_path_templates_v2_create_with_http_info(escalation_path_templates_create_payload_v2, opts)
       data
     end
 
     # Create Escalation Path Templates V2
-    # Create a new escalation path template.
+    # Deprecated: use &lt;code&gt;POST /v3/escalation_path_templates&lt;/code&gt; instead.  Create a new escalation path template.
     # @param escalation_path_templates_create_payload_v2 [EscalationPathTemplatesCreatePayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(EscalationPathTemplatesCreateResultV2, Integer, Hash)>] EscalationPathTemplatesCreateResultV2 data, response status code and response headers
+    # @deprecated POST /v2/escalation_path_templates is deprecated and will be removed.
     def escalation_path_templates_v2_create_with_http_info(escalation_path_templates_create_payload_v2, opts = {})
+      IncidentIo::Deprecation.warn("POST /v2/escalation_path_templates")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: EscalationPathTemplatesV2Api.escalation_path_templates_v2_create ...'
       end
@@ -88,21 +91,24 @@ module IncidentIo
     end
 
     # Destroy Escalation Path Templates V2
-    # Archives a particular escalation path template.
+    # Deprecated: use <code>DELETE /v3/escalation_path_templates/{id}</code> instead.  Archives a particular escalation path template.
     # @param id [String] Unique identifier for this template.
     # @param [Hash] opts the optional parameters
     # @return [nil]
+    # @deprecated DELETE /v2/escalation_path_templates/{id} is deprecated and will be removed.
     def escalation_path_templates_v2_destroy(id, opts = {})
       escalation_path_templates_v2_destroy_with_http_info(id, opts)
       nil
     end
 
     # Destroy Escalation Path Templates V2
-    # Archives a particular escalation path template.
+    # Deprecated: use &lt;code&gt;DELETE /v3/escalation_path_templates/{id}&lt;/code&gt; instead.  Archives a particular escalation path template.
     # @param id [String] Unique identifier for this template.
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @deprecated DELETE /v2/escalation_path_templates/{id} is deprecated and will be removed.
     def escalation_path_templates_v2_destroy_with_http_info(id, opts = {})
+      IncidentIo::Deprecation.warn("DELETE /v2/escalation_path_templates/{id}")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: EscalationPathTemplatesV2Api.escalation_path_templates_v2_destroy ...'
       end
@@ -151,25 +157,28 @@ module IncidentIo
     end
 
     # List Escalation Path Templates V2
-    # List active escalation path templates.
+    # Deprecated: use <code>GET /v3/escalation_path_templates</code> instead. Returns a 409 if any template branches on escalation urgency.  List active escalation path templates.
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page_size Integer number of records to return (default to 25)
     # @option opts [String] :after An record&#39;s ID. This endpoint will return a list of records after this ID in relation to the API response order.
     # @option opts [String] :search Search query to filter results by name.
     # @return [EscalationPathTemplatesListResultV2]
+    # @deprecated GET /v2/escalation_path_templates is deprecated and will be removed.
     def escalation_path_templates_v2_list(opts = {})
       data, _status_code, _headers = escalation_path_templates_v2_list_with_http_info(opts)
       data
     end
 
     # List Escalation Path Templates V2
-    # List active escalation path templates.
+    # Deprecated: use &lt;code&gt;GET /v3/escalation_path_templates&lt;/code&gt; instead. Returns a 409 if any template branches on escalation urgency.  List active escalation path templates.
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page_size Integer number of records to return (default to 25)
     # @option opts [String] :after An record&#39;s ID. This endpoint will return a list of records after this ID in relation to the API response order.
     # @option opts [String] :search Search query to filter results by name.
     # @return [Array<(EscalationPathTemplatesListResultV2, Integer, Hash)>] EscalationPathTemplatesListResultV2 data, response status code and response headers
+    # @deprecated GET /v2/escalation_path_templates is deprecated and will be removed.
     def escalation_path_templates_v2_list_with_http_info(opts = {})
+      IncidentIo::Deprecation.warn("GET /v2/escalation_path_templates")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: EscalationPathTemplatesV2Api.escalation_path_templates_v2_list ...'
       end
@@ -230,21 +239,24 @@ module IncidentIo
     end
 
     # Show Escalation Path Templates V2
-    # Show a particular escalation path template.
+    # Deprecated: use <code>GET /v3/escalation_path_templates/{id}</code> instead. Returns a 409 for a template that branches on escalation urgency.  Show a particular escalation path template.
     # @param id [String] Unique identifier for this template.
     # @param [Hash] opts the optional parameters
     # @return [EscalationPathTemplatesShowResultV2]
+    # @deprecated GET /v2/escalation_path_templates/{id} is deprecated and will be removed.
     def escalation_path_templates_v2_show(id, opts = {})
       data, _status_code, _headers = escalation_path_templates_v2_show_with_http_info(id, opts)
       data
     end
 
     # Show Escalation Path Templates V2
-    # Show a particular escalation path template.
+    # Deprecated: use &lt;code&gt;GET /v3/escalation_path_templates/{id}&lt;/code&gt; instead. Returns a 409 for a template that branches on escalation urgency.  Show a particular escalation path template.
     # @param id [String] Unique identifier for this template.
     # @param [Hash] opts the optional parameters
     # @return [Array<(EscalationPathTemplatesShowResultV2, Integer, Hash)>] EscalationPathTemplatesShowResultV2 data, response status code and response headers
+    # @deprecated GET /v2/escalation_path_templates/{id} is deprecated and will be removed.
     def escalation_path_templates_v2_show_with_http_info(id, opts = {})
+      IncidentIo::Deprecation.warn("GET /v2/escalation_path_templates/{id}")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: EscalationPathTemplatesV2Api.escalation_path_templates_v2_show ...'
       end
@@ -293,23 +305,26 @@ module IncidentIo
     end
 
     # Update Escalation Path Templates V2
-    # Update a particular escalation path template.
+    # Deprecated: use <code>PUT /v3/escalation_path_templates/{id}</code> instead.  Update a particular escalation path template.
     # @param id [String] Unique identifier for this template.
     # @param escalation_path_templates_update_payload_v2 [EscalationPathTemplatesUpdatePayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [EscalationPathTemplatesUpdateResultV2]
+    # @deprecated PUT /v2/escalation_path_templates/{id} is deprecated and will be removed.
     def escalation_path_templates_v2_update(id, escalation_path_templates_update_payload_v2, opts = {})
       data, _status_code, _headers = escalation_path_templates_v2_update_with_http_info(id, escalation_path_templates_update_payload_v2, opts)
       data
     end
 
     # Update Escalation Path Templates V2
-    # Update a particular escalation path template.
+    # Deprecated: use &lt;code&gt;PUT /v3/escalation_path_templates/{id}&lt;/code&gt; instead.  Update a particular escalation path template.
     # @param id [String] Unique identifier for this template.
     # @param escalation_path_templates_update_payload_v2 [EscalationPathTemplatesUpdatePayloadV2] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(EscalationPathTemplatesUpdateResultV2, Integer, Hash)>] EscalationPathTemplatesUpdateResultV2 data, response status code and response headers
+    # @deprecated PUT /v2/escalation_path_templates/{id} is deprecated and will be removed.
     def escalation_path_templates_v2_update_with_http_info(id, escalation_path_templates_update_payload_v2, opts = {})
+      IncidentIo::Deprecation.warn("PUT /v2/escalation_path_templates/{id}")
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: EscalationPathTemplatesV2Api.escalation_path_templates_v2_update ...'
       end

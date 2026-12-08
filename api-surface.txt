@@ -1335,6 +1335,7 @@ model IncidentIo::AlertRuleCreateIncidentActionV3 membership_teams
 model IncidentIo::AlertRuleEscalateActionV3 auto_cancel
 model IncidentIo::AlertRuleEscalateActionV3 escalation_paths
 model IncidentIo::AlertRuleEscalateActionV3 grace_period_seconds
+model IncidentIo::AlertRuleEscalateActionV3 is_private
 model IncidentIo::AlertRuleEscalateActionV3 mode
 model IncidentIo::AlertRuleEscalateActionV3 urgency
 model IncidentIo::AlertRuleEscalateActionV3 users

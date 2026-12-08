@@ -24,6 +24,9 @@ module IncidentIo
     # How long an alert that joins a group with a live page waits before it pages. 0, the default, pages at once. Only used with on_each_new_alert.
     attr_accessor :grace_period_seconds
 
+    # Page privately. A private escalation notifies only private Slack channels, and only the people it pages and people who can see its private incident can see it. A private alert makes it private anyway. A later escalation linked to a public incident is public. Omit it on update to keep the current value. Defaults to false.
+    attr_accessor :is_private
+
     # How an alert that joins a group pages. on_each_new_alert pages for every alert. on_priority_increase pages a target only when the alert's priority is above every live page the group already has to that target. Defaults to on_each_new_alert.  Known values: `on_priority_increase`, `on_each_new_alert`
     attr_accessor :mode
 
@@ -37,6 +40,7 @@ module IncidentIo
         :'auto_cancel' => :'auto_cancel',
         :'escalation_paths' => :'escalation_paths',
         :'grace_period_seconds' => :'grace_period_seconds',
+        :'is_private' => :'is_private',
         :'mode' => :'mode',
         :'urgency' => :'urgency',
         :'users' => :'users'
@@ -59,6 +63,7 @@ module IncidentIo
         :'auto_cancel' => :'Boolean',
         :'escalation_paths' => :'EngineParamBindingPayloadV3',
         :'grace_period_seconds' => :'Integer',
+        :'is_private' => :'Boolean',
         :'mode' => :'String',
         :'urgency' => :'EngineParamBindingPayloadV3',
         :'users' => :'EngineParamBindingPayloadV3'
@@ -97,6 +102,10 @@ module IncidentIo
 
       if attributes.key?(:'grace_period_seconds')
         self.grace_period_seconds = attributes[:'grace_period_seconds']
+      end
+
+      if attributes.key?(:'is_private')
+        self.is_private = attributes[:'is_private']
       end
 
       if attributes.key?(:'mode')
@@ -154,6 +163,7 @@ module IncidentIo
           auto_cancel == o.auto_cancel &&
           escalation_paths == o.escalation_paths &&
           grace_period_seconds == o.grace_period_seconds &&
+          is_private == o.is_private &&
           mode == o.mode &&
           urgency == o.urgency &&
           users == o.users
@@ -168,7 +178,7 @@ module IncidentIo
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [auto_cancel, escalation_paths, grace_period_seconds, mode, urgency, users].hash
+      [auto_cancel, escalation_paths, grace_period_seconds, is_private, mode, urgency, users].hash
     end
 
     # Builds the object from hash

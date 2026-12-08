@@ -157,7 +157,7 @@ module IncidentIo
     end
 
     # List Escalation Paths V2
-    # Deprecated: use <code>GET /v3/escalation_paths</code> instead. Returns a 409 if any path branches on escalation urgency.  List all escalation paths in your account.  An escalation path is a series of steps that describe how a page should be escalated, represented as a graph, supporting conditional branches based on alert priority and working intervals. 
+    # Deprecated: use <code>GET /v3/escalation_paths</code> instead. Leaves out any path that branches on escalation urgency, so a page can hold fewer than <code>page_size</code> results, or none, while <code>after</code> is still set. Keep paging until <code>after</code> is empty. Use <code>GET /v3/escalation_paths</code> to see every path.  List all escalation paths in your account.  An escalation path is a series of steps that describe how a page should be escalated, represented as a graph, supporting conditional branches based on alert priority and working intervals. 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page_size Integer number of records to return (default to 25)
     # @option opts [String] :after An record&#39;s ID. This endpoint will return a list of records after this ID in relation to the API response order.
@@ -169,7 +169,7 @@ module IncidentIo
     end
 
     # List Escalation Paths V2
-    # Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Returns a 409 if any path branches on escalation urgency.  List all escalation paths in your account.  An escalation path is a series of steps that describe how a page should be escalated, represented as a graph, supporting conditional branches based on alert priority and working intervals. 
+    # Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Leaves out any path that branches on escalation urgency, so a page can hold fewer than &lt;code&gt;page_size&lt;/code&gt; results, or none, while &lt;code&gt;after&lt;/code&gt; is still set. Keep paging until &lt;code&gt;after&lt;/code&gt; is empty. Use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; to see every path.  List all escalation paths in your account.  An escalation path is a series of steps that describe how a page should be escalated, represented as a graph, supporting conditional branches based on alert priority and working intervals. 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page_size Integer number of records to return (default to 25)
     # @option opts [String] :after An record&#39;s ID. This endpoint will return a list of records after this ID in relation to the API response order.

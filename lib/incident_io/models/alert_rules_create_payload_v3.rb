@@ -15,7 +15,7 @@ require 'time'
 
 module IncidentIo
   class AlertRulesCreatePayloadV3 < ApiModelBase
-    # The blocks of rules, in order. Every block runs for an alert.
+    # The blocks of rules, in order. Every enabled block runs for an alert.
     attr_accessor :blocks
 
     # Expressions the blocks' conditions and actions reference. Omit it when the rules use none.
@@ -53,7 +53,7 @@ module IncidentIo
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'blocks' => :'Array<AlertRuleBlockV3>',
+        :'blocks' => :'Array<AlertRuleBlockPayloadV3>',
         :'expressions' => :'Array<ExpressionPayloadV3>',
         :'kind' => :'String',
         :'message_template' => :'EngineParamBindingPayloadV3',

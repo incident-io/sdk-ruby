@@ -1316,7 +1316,12 @@ model IncidentIo::AlertRuleActionV3 id
 model IncidentIo::AlertRuleActionV3 post_microsoft_teams
 model IncidentIo::AlertRuleActionV3 post_slack
 model IncidentIo::AlertRuleActionV3 type
+model IncidentIo::AlertRuleBlockPayloadV3 branches
+model IncidentIo::AlertRuleBlockPayloadV3 enabled
+model IncidentIo::AlertRuleBlockPayloadV3 id
+model IncidentIo::AlertRuleBlockPayloadV3 message_template
 model IncidentIo::AlertRuleBlockV3 branches
+model IncidentIo::AlertRuleBlockV3 enabled
 model IncidentIo::AlertRuleBlockV3 id
 model IncidentIo::AlertRuleBlockV3 message_template
 model IncidentIo::AlertRuleBranchV3 actions

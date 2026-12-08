@@ -16,7 +16,7 @@ require 'time'
 module IncidentIo
   # One set of alert rules: the organisation's required rules, its default rules, or one team's rules
   class AlertRuleSetV3 < ApiModelBase
-    # The blocks of rules, in order. Every block runs for an alert.
+    # The blocks of rules, in order. Every enabled block runs for an alert.
     attr_accessor :blocks
 
     # When this set of rules was created

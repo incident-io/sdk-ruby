@@ -173,6 +173,7 @@ IncidentIo.autoload :AlertRoutesUpdatePayloadV3, 'incident_io/models/alert_route
 IncidentIo.autoload :AlertRoutesUpdateResultV2, 'incident_io/models/alert_routes_update_result_v2'
 IncidentIo.autoload :AlertRoutesUpdateResultV3, 'incident_io/models/alert_routes_update_result_v3'
 IncidentIo.autoload :AlertRuleActionV3, 'incident_io/models/alert_rule_action_v3'
+IncidentIo.autoload :AlertRuleBlockPayloadV3, 'incident_io/models/alert_rule_block_payload_v3'
 IncidentIo.autoload :AlertRuleBlockV3, 'incident_io/models/alert_rule_block_v3'
 IncidentIo.autoload :AlertRuleBranchV3, 'incident_io/models/alert_rule_branch_v3'
 IncidentIo.autoload :AlertRuleCreateIncidentActionV3, 'incident_io/models/alert_rule_create_incident_action_v3'

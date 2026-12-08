@@ -19,6 +19,9 @@ module IncidentIo
     # One or two branches: an if branch, and optionally an else branch with no condition groups
     attr_accessor :branches
 
+    # Whether the block runs. A disabled block is kept, but never matches an alert.
+    attr_accessor :enabled
+
     # Identifier for this block, unique within the set. Choose a readable key and send the same one on every update, so the block keeps its identity.
     attr_accessor :id
 
@@ -28,6 +31,7 @@ module IncidentIo
     def self.attribute_map
       {
         :'branches' => :'branches',
+        :'enabled' => :'enabled',
         :'id' => :'id',
         :'message_template' => :'message_template'
       }
@@ -47,6 +51,7 @@ module IncidentIo
     def self.openapi_types
       {
         :'branches' => :'Array<AlertRuleBranchV3>',
+        :'enabled' => :'Boolean',
         :'id' => :'String',
         :'message_template' => :'EngineParamBindingPayloadV3'
       }
@@ -82,6 +87,12 @@ module IncidentIo
         self.branches = nil
       end
 
+      if attributes.key?(:'enabled')
+        self.enabled = attributes[:'enabled']
+      else
+        self.enabled = nil
+      end
+
       if attributes.key?(:'id')
         self.id = attributes[:'id']
       else
@@ -100,6 +111,10 @@ module IncidentIo
       invalid_properties = Array.new
       if @branches.nil?
         invalid_properties.push('invalid value for "branches", branches cannot be nil.')
+      end
+
+      if @enabled.nil?
+        invalid_properties.push('invalid value for "enabled", enabled cannot be nil.')
       end
 
       if @id.nil?
@@ -122,6 +137,7 @@ module IncidentIo
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @branches.nil?
+      return false if @enabled.nil?
       return false if @id.nil?
       return false if @id.to_s.length > 128
       return false if @id.to_s.length < 1
@@ -136,6 +152,16 @@ module IncidentIo
       end
 
       @branches = branches
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] enabled Value to be assigned
+    def enabled=(enabled)
+      if enabled.nil?
+        fail ArgumentError, 'enabled cannot be nil'
+      end
+
+      @enabled = enabled
     end
 
     # Custom attribute writer method with validation
@@ -162,6 +188,7 @@ module IncidentIo
       return true if self.equal?(o)
       self.class == o.class &&
           branches == o.branches &&
+          enabled == o.enabled &&
           id == o.id &&
           message_template == o.message_template
     end
@@ -175,7 +202,7 @@ module IncidentIo
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [branches, id, message_template].hash
+      [branches, enabled, id, message_template].hash
     end
 
     # Builds the object from hash

@@ -218,6 +218,7 @@ lib/incident_io/models/alert_routes_update_payload_v3.rb
 lib/incident_io/models/alert_routes_update_result_v2.rb
 lib/incident_io/models/alert_routes_update_result_v3.rb
 lib/incident_io/models/alert_rule_action_v3.rb
+lib/incident_io/models/alert_rule_block_payload_v3.rb
 lib/incident_io/models/alert_rule_block_v3.rb
 lib/incident_io/models/alert_rule_branch_v3.rb
 lib/incident_io/models/alert_rule_create_incident_action_v3.rb

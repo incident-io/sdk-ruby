@@ -157,7 +157,7 @@ module IncidentIo
     end
 
     # List Escalation Path Templates V2
-    # Deprecated: use <code>GET /v3/escalation_path_templates</code> instead. Returns a 409 if any template branches on escalation urgency.  List active escalation path templates.
+    # Deprecated: use <code>GET /v3/escalation_path_templates</code> instead. Leaves out any template that branches on escalation urgency, so a page can hold fewer than <code>page_size</code> results, or none, while <code>after</code> is still set. Keep paging until <code>after</code> is empty. Use <code>GET /v3/escalation_path_templates</code> to see every template.  List active escalation path templates.
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page_size Integer number of records to return (default to 25)
     # @option opts [String] :after An record&#39;s ID. This endpoint will return a list of records after this ID in relation to the API response order.
@@ -170,7 +170,7 @@ module IncidentIo
     end
 
     # List Escalation Path Templates V2
-    # Deprecated: use &lt;code&gt;GET /v3/escalation_path_templates&lt;/code&gt; instead. Returns a 409 if any template branches on escalation urgency.  List active escalation path templates.
+    # Deprecated: use &lt;code&gt;GET /v3/escalation_path_templates&lt;/code&gt; instead. Leaves out any template that branches on escalation urgency, so a page can hold fewer than &lt;code&gt;page_size&lt;/code&gt; results, or none, while &lt;code&gt;after&lt;/code&gt; is still set. Keep paging until &lt;code&gt;after&lt;/code&gt; is empty. Use &lt;code&gt;GET /v3/escalation_path_templates&lt;/code&gt; to see every template.  List active escalation path templates.
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page_size Integer number of records to return (default to 25)
     # @option opts [String] :after An record&#39;s ID. This endpoint will return a list of records after this ID in relation to the API response order.

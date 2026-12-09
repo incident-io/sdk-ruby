@@ -29,6 +29,8 @@ module IncidentIo
     # Expressions that make variables available in the scope
     attr_accessor :expressions
 
+    attr_accessor :failure_notification_config
+
     # Folder to display the workflow in
     attr_accessor :folder
 
@@ -87,6 +89,7 @@ module IncidentIo
         :'continue_on_step_error' => :'continue_on_step_error',
         :'delay' => :'delay',
         :'expressions' => :'expressions',
+        :'failure_notification_config' => :'failure_notification_config',
         :'folder' => :'folder',
         :'form_fields' => :'form_fields',
         :'id' => :'id',
@@ -125,6 +128,7 @@ module IncidentIo
         :'continue_on_step_error' => :'Boolean',
         :'delay' => :'WorkflowDelayV2',
         :'expressions' => :'Array<ExpressionV2>',
+        :'failure_notification_config' => :'WorkflowFailureNotificationConfigV2',
         :'folder' => :'String',
         :'form_fields' => :'Array<WorkflowFormFieldV2>',
         :'id' => :'String',
@@ -197,6 +201,12 @@ module IncidentIo
         end
       else
         self.expressions = nil
+      end
+
+      if attributes.key?(:'failure_notification_config')
+        self.failure_notification_config = attributes[:'failure_notification_config']
+      else
+        self.failure_notification_config = nil
       end
 
       if attributes.key?(:'folder')
@@ -323,6 +333,10 @@ module IncidentIo
         invalid_properties.push('invalid value for "expressions", expressions cannot be nil.')
       end
 
+      if @failure_notification_config.nil?
+        invalid_properties.push('invalid value for "failure_notification_config", failure_notification_config cannot be nil.')
+      end
+
       if @id.nil?
         invalid_properties.push('invalid value for "id", id cannot be nil.')
       end
@@ -382,6 +396,7 @@ module IncidentIo
       return false if @condition_groups.nil?
       return false if @continue_on_step_error.nil?
       return false if @expressions.nil?
+      return false if @failure_notification_config.nil?
       return false if @id.nil?
       return false if @include_private_escalations.nil?
       return false if @include_private_incidents.nil?
@@ -435,6 +450,16 @@ module IncidentIo
       end
 
       @expressions = expressions
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] failure_notification_config Value to be assigned
+    def failure_notification_config=(failure_notification_config)
+      if failure_notification_config.nil?
+        fail ArgumentError, 'failure_notification_config cannot be nil'
+      end
+
+      @failure_notification_config = failure_notification_config
     end
 
     # Custom attribute writer method with validation
@@ -567,6 +592,7 @@ module IncidentIo
           continue_on_step_error == o.continue_on_step_error &&
           delay == o.delay &&
           expressions == o.expressions &&
+          failure_notification_config == o.failure_notification_config &&
           folder == o.folder &&
           form_fields == o.form_fields &&
           id == o.id &&
@@ -595,7 +621,7 @@ module IncidentIo
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [auto_run_mode, condition_groups, continue_on_step_error, delay, expressions, folder, form_fields, id, include_private_escalations, include_private_incidents, name, once_for, owning_team_ids, private_incident_scope, runs_from, runs_on_incident_modes, runs_on_incidents, shortform, state, steps, trigger, version].hash
+      [auto_run_mode, condition_groups, continue_on_step_error, delay, expressions, failure_notification_config, folder, form_fields, id, include_private_escalations, include_private_incidents, name, once_for, owning_team_ids, private_incident_scope, runs_from, runs_on_incident_modes, runs_on_incidents, shortform, state, steps, trigger, version].hash
     end
 
     # Builds the object from hash

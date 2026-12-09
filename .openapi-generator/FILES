@@ -1704,6 +1704,7 @@ lib/incident_io/models/weekday_interval_v2.rb
 lib/incident_io/models/weekday_interval_v3.rb
 lib/incident_io/models/workflow_actor_v2.rb
 lib/incident_io/models/workflow_delay_v2.rb
+lib/incident_io/models/workflow_failure_notification_config_v2.rb
 lib/incident_io/models/workflow_form_field_payload_v2.rb
 lib/incident_io/models/workflow_form_field_v2.rb
 lib/incident_io/models/workflow_run_slim_v2.rb

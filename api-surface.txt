@@ -7887,6 +7887,10 @@ model IncidentIo::WorkflowActorV2 id
 model IncidentIo::WorkflowActorV2 name
 model IncidentIo::WorkflowDelayV2 conditions_apply_over_delay
 model IncidentIo::WorkflowDelayV2 for_seconds
+model IncidentIo::WorkflowFailureNotificationConfigV2 chat_channel_ids
+model IncidentIo::WorkflowFailureNotificationConfigV2 email_addresses
+model IncidentIo::WorkflowFailureNotificationConfigV2 notify_admins_and_owners
+model IncidentIo::WorkflowFailureNotificationConfigV2 use_organization_defaults
 model IncidentIo::WorkflowFormFieldPayloadV2 array
 model IncidentIo::WorkflowFormFieldPayloadV2 description
 model IncidentIo::WorkflowFormFieldPayloadV2 id
@@ -7958,6 +7962,7 @@ model IncidentIo::WorkflowV2 condition_groups
 model IncidentIo::WorkflowV2 continue_on_step_error
 model IncidentIo::WorkflowV2 delay
 model IncidentIo::WorkflowV2 expressions
+model IncidentIo::WorkflowV2 failure_notification_config
 model IncidentIo::WorkflowV2 folder
 model IncidentIo::WorkflowV2 form_fields
 model IncidentIo::WorkflowV2 id
@@ -7981,6 +7986,7 @@ model IncidentIo::WorkflowsCreateWorkflowPayloadV2 condition_groups
 model IncidentIo::WorkflowsCreateWorkflowPayloadV2 continue_on_step_error
 model IncidentIo::WorkflowsCreateWorkflowPayloadV2 delay
 model IncidentIo::WorkflowsCreateWorkflowPayloadV2 expressions
+model IncidentIo::WorkflowsCreateWorkflowPayloadV2 failure_notification_config
 model IncidentIo::WorkflowsCreateWorkflowPayloadV2 folder
 model IncidentIo::WorkflowsCreateWorkflowPayloadV2 form_fields
 model IncidentIo::WorkflowsCreateWorkflowPayloadV2 include_private_escalations
@@ -8006,6 +8012,7 @@ model IncidentIo::WorkflowsUpdateWorkflowPayloadV2 condition_groups
 model IncidentIo::WorkflowsUpdateWorkflowPayloadV2 continue_on_step_error
 model IncidentIo::WorkflowsUpdateWorkflowPayloadV2 delay
 model IncidentIo::WorkflowsUpdateWorkflowPayloadV2 expressions
+model IncidentIo::WorkflowsUpdateWorkflowPayloadV2 failure_notification_config
 model IncidentIo::WorkflowsUpdateWorkflowPayloadV2 folder
 model IncidentIo::WorkflowsUpdateWorkflowPayloadV2 form_fields
 model IncidentIo::WorkflowsUpdateWorkflowPayloadV2 include_private_escalations

@@ -32,6 +32,8 @@ module IncidentIo
     # The expressions to use in the workflow
     attr_accessor :expressions
 
+    attr_accessor :failure_notification_config
+
     # Folder to display the workflow in
     attr_accessor :folder
 
@@ -83,6 +85,7 @@ module IncidentIo
         :'continue_on_step_error' => :'continue_on_step_error',
         :'delay' => :'delay',
         :'expressions' => :'expressions',
+        :'failure_notification_config' => :'failure_notification_config',
         :'folder' => :'folder',
         :'form_fields' => :'form_fields',
         :'include_private_escalations' => :'include_private_escalations',
@@ -119,6 +122,7 @@ module IncidentIo
         :'continue_on_step_error' => :'Boolean',
         :'delay' => :'WorkflowDelayV2',
         :'expressions' => :'Array<ExpressionPayloadV2>',
+        :'failure_notification_config' => :'WorkflowFailureNotificationConfigV2',
         :'folder' => :'String',
         :'form_fields' => :'Array<WorkflowFormFieldPayloadV2>',
         :'include_private_escalations' => :'Boolean',
@@ -192,6 +196,10 @@ module IncidentIo
         end
       else
         self.expressions = nil
+      end
+
+      if attributes.key?(:'failure_notification_config')
+        self.failure_notification_config = attributes[:'failure_notification_config']
       end
 
       if attributes.key?(:'folder')
@@ -434,6 +442,7 @@ module IncidentIo
           continue_on_step_error == o.continue_on_step_error &&
           delay == o.delay &&
           expressions == o.expressions &&
+          failure_notification_config == o.failure_notification_config &&
           folder == o.folder &&
           form_fields == o.form_fields &&
           include_private_escalations == o.include_private_escalations &&
@@ -459,7 +468,7 @@ module IncidentIo
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [annotations, auto_run_mode, condition_groups, continue_on_step_error, delay, expressions, folder, form_fields, include_private_escalations, include_private_incidents, name, once_for, owning_team_ids, private_incident_scope, runs_on_incident_modes, runs_on_incidents, shortform, state, steps, trigger].hash
+      [annotations, auto_run_mode, condition_groups, continue_on_step_error, delay, expressions, failure_notification_config, folder, form_fields, include_private_escalations, include_private_incidents, name, once_for, owning_team_ids, private_incident_scope, runs_on_incident_modes, runs_on_incidents, shortform, state, steps, trigger].hash
     end
 
     # Builds the object from hash

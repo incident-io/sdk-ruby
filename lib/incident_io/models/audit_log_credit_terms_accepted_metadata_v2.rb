@@ -21,15 +21,11 @@ module IncidentIo
     # The on-demand rate per credit shown when the terms were accepted
     attr_accessor :on_demand_rate
 
-    # The version of the online terms that was accepted
-    attr_accessor :terms_version
-
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'accepted_by_user_id' => :'accepted_by_user_id',
-        :'on_demand_rate' => :'on_demand_rate',
-        :'terms_version' => :'terms_version'
+        :'on_demand_rate' => :'on_demand_rate'
       }
     end
 
@@ -47,8 +43,7 @@ module IncidentIo
     def self.openapi_types
       {
         :'accepted_by_user_id' => :'String',
-        :'on_demand_rate' => :'String',
-        :'terms_version' => :'String'
+        :'on_demand_rate' => :'String'
       }
     end
 
@@ -85,12 +80,6 @@ module IncidentIo
       else
         self.on_demand_rate = nil
       end
-
-      if attributes.key?(:'terms_version')
-        self.terms_version = attributes[:'terms_version']
-      else
-        self.terms_version = nil
-      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -106,10 +95,6 @@ module IncidentIo
         invalid_properties.push('invalid value for "on_demand_rate", on_demand_rate cannot be nil.')
       end
 
-      if @terms_version.nil?
-        invalid_properties.push('invalid value for "terms_version", terms_version cannot be nil.')
-      end
-
       invalid_properties
     end
 
@@ -119,7 +104,6 @@ module IncidentIo
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @accepted_by_user_id.nil?
       return false if @on_demand_rate.nil?
-      return false if @terms_version.nil?
       true
     end
 
@@ -143,24 +127,13 @@ module IncidentIo
       @on_demand_rate = on_demand_rate
     end
 
-    # Custom attribute writer method with validation
-    # @param [Object] terms_version Value to be assigned
-    def terms_version=(terms_version)
-      if terms_version.nil?
-        fail ArgumentError, 'terms_version cannot be nil'
-      end
-
-      @terms_version = terms_version
-    end
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
           accepted_by_user_id == o.accepted_by_user_id &&
-          on_demand_rate == o.on_demand_rate &&
-          terms_version == o.terms_version
+          on_demand_rate == o.on_demand_rate
     end
 
     # @see the `==` method
@@ -172,7 +145,7 @@ module IncidentIo
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [accepted_by_user_id, on_demand_rate, terms_version].hash
+      [accepted_by_user_id, on_demand_rate].hash
     end
 
     # Builds the object from hash

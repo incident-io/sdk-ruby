@@ -1631,7 +1631,6 @@ model IncidentIo::AuditLogCodeRepositoryAccessedMetadataV2 run_type
 model IncidentIo::AuditLogCodeRepositoryAccessedMetadataV2 user_id
 model IncidentIo::AuditLogCreditTermsAcceptedMetadataV2 accepted_by_user_id
 model IncidentIo::AuditLogCreditTermsAcceptedMetadataV2 on_demand_rate
-model IncidentIo::AuditLogCreditTermsAcceptedMetadataV2 terms_version
 model IncidentIo::AuditLogEmailOtpLoginSettingUpdatedMetadataV2 enabled
 model IncidentIo::AuditLogEntryContextV2 location
 model IncidentIo::AuditLogEntryContextV2 user_agent

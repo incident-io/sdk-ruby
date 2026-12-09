@@ -1629,6 +1629,9 @@ model IncidentIo::AuditLogCodeRepositoryAccessedMetadataV2 investigation_id
 model IncidentIo::AuditLogCodeRepositoryAccessedMetadataV2 revision_sha
 model IncidentIo::AuditLogCodeRepositoryAccessedMetadataV2 run_type
 model IncidentIo::AuditLogCodeRepositoryAccessedMetadataV2 user_id
+model IncidentIo::AuditLogCreditTermsAcceptedMetadataV2 accepted_by_user_id
+model IncidentIo::AuditLogCreditTermsAcceptedMetadataV2 on_demand_rate
+model IncidentIo::AuditLogCreditTermsAcceptedMetadataV2 terms_version
 model IncidentIo::AuditLogEmailOtpLoginSettingUpdatedMetadataV2 enabled
 model IncidentIo::AuditLogEntryContextV2 location
 model IncidentIo::AuditLogEntryContextV2 user_agent
@@ -2452,6 +2455,13 @@ model IncidentIo::AuditLogsConnectorConfigUpdatedV2 context
 model IncidentIo::AuditLogsConnectorConfigUpdatedV2 occurred_at
 model IncidentIo::AuditLogsConnectorConfigUpdatedV2 targets
 model IncidentIo::AuditLogsConnectorConfigUpdatedV2 version
+model IncidentIo::AuditLogsCreditTermsAcceptedV1 action
+model IncidentIo::AuditLogsCreditTermsAcceptedV1 actor
+model IncidentIo::AuditLogsCreditTermsAcceptedV1 context
+model IncidentIo::AuditLogsCreditTermsAcceptedV1 metadata
+model IncidentIo::AuditLogsCreditTermsAcceptedV1 occurred_at
+model IncidentIo::AuditLogsCreditTermsAcceptedV1 targets
+model IncidentIo::AuditLogsCreditTermsAcceptedV1 version
 model IncidentIo::AuditLogsCustomFieldCreatedV1 action
 model IncidentIo::AuditLogsCustomFieldCreatedV1 actor
 model IncidentIo::AuditLogsCustomFieldCreatedV1 context

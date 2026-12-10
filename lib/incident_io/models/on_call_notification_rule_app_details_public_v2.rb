@@ -15,7 +15,7 @@ require 'time'
 
 module IncidentIo
   class OnCallNotificationRuleAppDetailsPublicV2 < ApiModelBase
-    # Controls the interruption level of push notifications. 'critical' bypasses Do Not Disturb, 'active' respects it.  Known values: `critical`, `active`
+    # Push notification criticality: whether push notifications bypass Do Not Disturb. 'critical' bypasses it, 'active' respects it.  Known values: `critical`, `active`
     attr_accessor :push_notification_criticality
 
     # Attribute mapping from ruby-style variable name to JSON key.

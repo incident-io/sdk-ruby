@@ -1910,6 +1910,7 @@ model IncidentIo::AuditLogUserSCIMGroupMappingChangedMetadataV2 after_base_role_
 model IncidentIo::AuditLogUserSCIMGroupMappingChangedMetadataV2 after_custom_role_slugs
 model IncidentIo::AuditLogUserSCIMGroupMappingChangedMetadataV2 before_base_role_slug
 model IncidentIo::AuditLogUserSCIMGroupMappingChangedMetadataV2 before_custom_role_slugs
+model IncidentIo::AuditLogWorkflowChangedMetadataV2 changed
 model IncidentIo::AuditLogWorkflowTestedMetadataV2 escalation_count
 model IncidentIo::AuditLogWorkflowTestedMetadataV2 escalation_ids
 model IncidentIo::AuditLogWorkflowTestedMetadataV2 incident_count
@@ -5054,6 +5055,13 @@ model IncidentIo::AuditLogsWorkflowCreatedV2 context
 model IncidentIo::AuditLogsWorkflowCreatedV2 occurred_at
 model IncidentIo::AuditLogsWorkflowCreatedV2 targets
 model IncidentIo::AuditLogsWorkflowCreatedV2 version
+model IncidentIo::AuditLogsWorkflowCreatedV3 action
+model IncidentIo::AuditLogsWorkflowCreatedV3 actor
+model IncidentIo::AuditLogsWorkflowCreatedV3 context
+model IncidentIo::AuditLogsWorkflowCreatedV3 metadata
+model IncidentIo::AuditLogsWorkflowCreatedV3 occurred_at
+model IncidentIo::AuditLogsWorkflowCreatedV3 targets
+model IncidentIo::AuditLogsWorkflowCreatedV3 version
 model IncidentIo::AuditLogsWorkflowDeletedV1 action
 model IncidentIo::AuditLogsWorkflowDeletedV1 actor
 model IncidentIo::AuditLogsWorkflowDeletedV1 context
@@ -5085,6 +5093,13 @@ model IncidentIo::AuditLogsWorkflowUpdatedV2 context
 model IncidentIo::AuditLogsWorkflowUpdatedV2 occurred_at
 model IncidentIo::AuditLogsWorkflowUpdatedV2 targets
 model IncidentIo::AuditLogsWorkflowUpdatedV2 version
+model IncidentIo::AuditLogsWorkflowUpdatedV3 action
+model IncidentIo::AuditLogsWorkflowUpdatedV3 actor
+model IncidentIo::AuditLogsWorkflowUpdatedV3 context
+model IncidentIo::AuditLogsWorkflowUpdatedV3 metadata
+model IncidentIo::AuditLogsWorkflowUpdatedV3 occurred_at
+model IncidentIo::AuditLogsWorkflowUpdatedV3 targets
+model IncidentIo::AuditLogsWorkflowUpdatedV3 version
 model IncidentIo::CallRouteAllowedCallerV2 id
 model IncidentIo::CallRouteAllowedCallerV2 name
 model IncidentIo::CallRouteAllowedCallerV2 phone_number

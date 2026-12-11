@@ -381,6 +381,7 @@ lib/incident_io/models/audit_log_twilio_connection_metadata_v2.rb
 lib/incident_io/models/audit_log_user_logged_in_metadata_v2.rb
 lib/incident_io/models/audit_log_user_role_membership_changed_metadata_v2.rb
 lib/incident_io/models/audit_log_user_scim_group_mapping_changed_metadata_v2.rb
+lib/incident_io/models/audit_log_workflow_changed_metadata_v2.rb
 lib/incident_io/models/audit_log_workflow_tested_metadata_v2.rb
 lib/incident_io/models/audit_logs_access_grant_archived_v1.rb
 lib/incident_io/models/audit_logs_access_grant_created_v1.rb
@@ -880,11 +881,13 @@ lib/incident_io/models/audit_logs_user_updated_v1.rb
 lib/incident_io/models/audit_logs_user_updated_v2.rb
 lib/incident_io/models/audit_logs_workflow_created_v1.rb
 lib/incident_io/models/audit_logs_workflow_created_v2.rb
+lib/incident_io/models/audit_logs_workflow_created_v3.rb
 lib/incident_io/models/audit_logs_workflow_deleted_v1.rb
 lib/incident_io/models/audit_logs_workflow_deleted_v2.rb
 lib/incident_io/models/audit_logs_workflow_tested_v1.rb
 lib/incident_io/models/audit_logs_workflow_updated_v1.rb
 lib/incident_io/models/audit_logs_workflow_updated_v2.rb
+lib/incident_io/models/audit_logs_workflow_updated_v3.rb
 lib/incident_io/models/call_route_allowed_caller_v2.rb
 lib/incident_io/models/call_route_option_v2.rb
 lib/incident_io/models/call_route_option_v3.rb

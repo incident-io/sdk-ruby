@@ -888,6 +888,7 @@ lib/incident_io/models/audit_logs_workflow_tested_v1.rb
 lib/incident_io/models/audit_logs_workflow_updated_v1.rb
 lib/incident_io/models/audit_logs_workflow_updated_v2.rb
 lib/incident_io/models/audit_logs_workflow_updated_v3.rb
+lib/incident_io/models/bulk_upsert_entry_payload_v3.rb
 lib/incident_io/models/call_route_allowed_caller_v2.rb
 lib/incident_io/models/call_route_option_v2.rb
 lib/incident_io/models/call_route_option_v3.rb
@@ -940,6 +941,7 @@ lib/incident_io/models/call_transcript_entries_list_result_v2.rb
 lib/incident_io/models/call_transcript_entry_v2.rb
 lib/incident_io/models/catalog_bulk_archive_entries_payload_v3.rb
 lib/incident_io/models/catalog_bulk_update_entries_payload_v3.rb
+lib/incident_io/models/catalog_bulk_upsert_entries_payload_v3.rb
 lib/incident_io/models/catalog_create_entry_payload_v2.rb
 lib/incident_io/models/catalog_create_entry_payload_v3.rb
 lib/incident_io/models/catalog_create_entry_result_v2.rb

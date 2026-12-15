@@ -238,6 +238,8 @@ api IncidentIo::CatalogV3Api#catalog_v3_bulk_archive_entries 1
 api IncidentIo::CatalogV3Api#catalog_v3_bulk_archive_entries_with_http_info 1
 api IncidentIo::CatalogV3Api#catalog_v3_bulk_update_entries 1
 api IncidentIo::CatalogV3Api#catalog_v3_bulk_update_entries_with_http_info 1
+api IncidentIo::CatalogV3Api#catalog_v3_bulk_upsert_entries 1
+api IncidentIo::CatalogV3Api#catalog_v3_bulk_upsert_entries_with_http_info 1
 api IncidentIo::CatalogV3Api#catalog_v3_create_entry 1
 api IncidentIo::CatalogV3Api#catalog_v3_create_entry_with_http_info 1
 api IncidentIo::CatalogV3Api#catalog_v3_create_type 1
@@ -5100,6 +5102,11 @@ model IncidentIo::AuditLogsWorkflowUpdatedV3 metadata
 model IncidentIo::AuditLogsWorkflowUpdatedV3 occurred_at
 model IncidentIo::AuditLogsWorkflowUpdatedV3 targets
 model IncidentIo::AuditLogsWorkflowUpdatedV3 version
+model IncidentIo::BulkUpsertEntryPayloadV3 aliases
+model IncidentIo::BulkUpsertEntryPayloadV3 attribute_values
+model IncidentIo::BulkUpsertEntryPayloadV3 external_id
+model IncidentIo::BulkUpsertEntryPayloadV3 name
+model IncidentIo::BulkUpsertEntryPayloadV3 rank
 model IncidentIo::CallRouteAllowedCallerV2 id
 model IncidentIo::CallRouteAllowedCallerV2 name
 model IncidentIo::CallRouteAllowedCallerV2 phone_number
@@ -5240,6 +5247,8 @@ model IncidentIo::CatalogBulkArchiveEntriesPayloadV3 entry_ids
 model IncidentIo::CatalogBulkUpdateEntriesPayloadV3 catalog_type_id
 model IncidentIo::CatalogBulkUpdateEntriesPayloadV3 entries
 model IncidentIo::CatalogBulkUpdateEntriesPayloadV3 update_attributes
+model IncidentIo::CatalogBulkUpsertEntriesPayloadV3 catalog_type_id
+model IncidentIo::CatalogBulkUpsertEntriesPayloadV3 entries
 model IncidentIo::CatalogCreateEntryPayloadV2 aliases
 model IncidentIo::CatalogCreateEntryPayloadV2 attribute_values
 model IncidentIo::CatalogCreateEntryPayloadV2 catalog_type_id

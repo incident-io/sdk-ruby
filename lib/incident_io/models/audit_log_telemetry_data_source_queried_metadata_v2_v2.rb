@@ -15,7 +15,7 @@ require 'time'
 
 module IncidentIo
   class AuditLogTelemetryDataSourceQueriedMetadataV2V2 < ApiModelBase
-    # The data source's access mode at query time (default, restricted)
+    # Deprecated: always default. Access grants decide who can query a data source.
     attr_accessor :access_mode
 
     # The investigation the query ran for, when investigation-driven

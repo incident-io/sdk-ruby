@@ -1615,6 +1615,7 @@ model IncidentIo::AuditLogActorV2 id
 model IncidentIo::AuditLogActorV2 metadata
 model IncidentIo::AuditLogActorV2 name
 model IncidentIo::AuditLogActorV2 type
+model IncidentIo::AuditLogAlertRuleChangedMetadataV2 changed
 model IncidentIo::AuditLogAnnouncementPostTemplateOwningTeamsMetadataV2 after_owning_team_ids
 model IncidentIo::AuditLogAnnouncementPostTemplateOwningTeamsMetadataV2 before_owning_team_ids
 model IncidentIo::AuditLogAnnouncementRuleMetadataV2 after_owning_team_ids
@@ -2174,6 +2175,13 @@ model IncidentIo::AuditLogsAlertRuleCreatedV1 context
 model IncidentIo::AuditLogsAlertRuleCreatedV1 occurred_at
 model IncidentIo::AuditLogsAlertRuleCreatedV1 targets
 model IncidentIo::AuditLogsAlertRuleCreatedV1 version
+model IncidentIo::AuditLogsAlertRuleCreatedV2 action
+model IncidentIo::AuditLogsAlertRuleCreatedV2 actor
+model IncidentIo::AuditLogsAlertRuleCreatedV2 context
+model IncidentIo::AuditLogsAlertRuleCreatedV2 metadata
+model IncidentIo::AuditLogsAlertRuleCreatedV2 occurred_at
+model IncidentIo::AuditLogsAlertRuleCreatedV2 targets
+model IncidentIo::AuditLogsAlertRuleCreatedV2 version
 model IncidentIo::AuditLogsAlertRuleDeletedV1 action
 model IncidentIo::AuditLogsAlertRuleDeletedV1 actor
 model IncidentIo::AuditLogsAlertRuleDeletedV1 context
@@ -2186,6 +2194,13 @@ model IncidentIo::AuditLogsAlertRuleUpdatedV1 context
 model IncidentIo::AuditLogsAlertRuleUpdatedV1 occurred_at
 model IncidentIo::AuditLogsAlertRuleUpdatedV1 targets
 model IncidentIo::AuditLogsAlertRuleUpdatedV1 version
+model IncidentIo::AuditLogsAlertRuleUpdatedV2 action
+model IncidentIo::AuditLogsAlertRuleUpdatedV2 actor
+model IncidentIo::AuditLogsAlertRuleUpdatedV2 context
+model IncidentIo::AuditLogsAlertRuleUpdatedV2 metadata
+model IncidentIo::AuditLogsAlertRuleUpdatedV2 occurred_at
+model IncidentIo::AuditLogsAlertRuleUpdatedV2 targets
+model IncidentIo::AuditLogsAlertRuleUpdatedV2 version
 model IncidentIo::AuditLogsAlertSchemaUpdatedV1 action
 model IncidentIo::AuditLogsAlertSchemaUpdatedV1 actor
 model IncidentIo::AuditLogsAlertSchemaUpdatedV1 context

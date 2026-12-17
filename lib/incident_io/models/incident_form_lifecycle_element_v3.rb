@@ -28,7 +28,7 @@ module IncidentIo
     # Description shown beside this element, as markdown
     attr_accessor :description
 
-    # What this element captures  Known values: `name`, `status`, `severity`, `incident_role`, `incident_type`, `summary`, `custom_field`, `timestamp`, `update_message`, `next_update_in`, `triage`, `visibility`, `divider`, `text`, `incident_attachments`, `slack_channel`, `announce_retro_incident`, `enter_post_incident_flow`, `investigation_feedback`
+    # What this element captures  Known values: `name`, `status`, `severity`, `incident_role`, `incident_type`, `summary`, `custom_field`, `timestamp`, `update_message`, `next_update_in`, `triage`, `visibility`, `divider`, `text`, `incident_attachments`, `slack_channel`, `announce_retro_incident`, `enter_post_incident_flow`, `create_retro_incident_channel`, `investigation_feedback`
     attr_accessor :element_type
 
     # Unique identifier for this element. divider and text elements are matched on this, because they have no natural key.

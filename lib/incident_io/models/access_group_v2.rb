@@ -14,7 +14,7 @@ require 'date'
 require 'time'
 
 module IncidentIo
-  # An access group is a named group of users. Access grants give a group its privileges, and every member of the group gets them.  Every organisation has base groups (Owner, Admin and Standard), which can be listed and granted privileges but not changed or deleted. Membership is managed in the dashboard or through SCIM, not through this API.
+  # An access group is a named group of users. Access grants give a group its permissions, and every member of the group gets them.  Every organisation has base groups (Owner, Admin and Standard), which can be listed and granted permissions but not changed or deleted. Membership is managed in the dashboard or through SCIM, not through this API.
   class AccessGroupV2 < ApiModelBase
     # Optional description of who belongs in this group
     attr_accessor :description

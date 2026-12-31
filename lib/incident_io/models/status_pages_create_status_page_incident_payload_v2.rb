@@ -21,6 +21,9 @@ module IncidentIo
     # A unique key to de-duplicate requests. If you send a request with an idempotency_key that was already used, the original response will be returned.
     attr_accessor :idempotency_key
 
+    # ID of an incident to link to this status page incident.
+    attr_accessor :incident_id
+
     # Current status for this status page incident  Known values: `investigating`, `identified`, `monitoring`, `resolved`
     attr_accessor :incident_status
 
@@ -41,6 +44,7 @@ module IncidentIo
       {
         :'component_statuses' => :'component_statuses',
         :'idempotency_key' => :'idempotency_key',
+        :'incident_id' => :'incident_id',
         :'incident_status' => :'incident_status',
         :'message' => :'message',
         :'name' => :'name',
@@ -64,6 +68,7 @@ module IncidentIo
       {
         :'component_statuses' => :'Array<StatusPageIncidentAffectedComponentV2>',
         :'idempotency_key' => :'String',
+        :'incident_id' => :'String',
         :'incident_status' => :'String',
         :'message' => :'String',
         :'name' => :'String',
@@ -104,6 +109,10 @@ module IncidentIo
         self.idempotency_key = attributes[:'idempotency_key']
       else
         self.idempotency_key = nil
+      end
+
+      if attributes.key?(:'incident_id')
+        self.incident_id = attributes[:'incident_id']
       end
 
       if attributes.key?(:'incident_status')
@@ -267,6 +276,7 @@ module IncidentIo
       self.class == o.class &&
           component_statuses == o.component_statuses &&
           idempotency_key == o.idempotency_key &&
+          incident_id == o.incident_id &&
           incident_status == o.incident_status &&
           message == o.message &&
           name == o.name &&
@@ -283,7 +293,7 @@ module IncidentIo
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [component_statuses, idempotency_key, incident_status, message, name, notify_subscribers, status_page_id].hash
+      [component_statuses, idempotency_key, incident_id, incident_status, message, name, notify_subscribers, status_page_id].hash
     end
 
     # Builds the object from hash

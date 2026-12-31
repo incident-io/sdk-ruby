@@ -7712,6 +7712,7 @@ model IncidentIo::StatusPageV2 name
 model IncidentIo::StatusPageV2 public_url
 model IncidentIo::StatusPagesCreateStatusPageIncidentPayloadV2 component_statuses
 model IncidentIo::StatusPagesCreateStatusPageIncidentPayloadV2 idempotency_key
+model IncidentIo::StatusPagesCreateStatusPageIncidentPayloadV2 incident_id
 model IncidentIo::StatusPagesCreateStatusPageIncidentPayloadV2 incident_status
 model IncidentIo::StatusPagesCreateStatusPageIncidentPayloadV2 message
 model IncidentIo::StatusPagesCreateStatusPageIncidentPayloadV2 name
